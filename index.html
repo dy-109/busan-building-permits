@@ -236,19 +236,19 @@
         <p class="header-sub" style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">세움터 실시간 연동 · 신규 등록 최상단 우선 정렬 · 네이버 지도 길찾기 연동</p>
       </div>
       <div class="last-updated">
-        기준: 2026.11.01 ~ 11.28 (매일 아침 08:30 갱신)
+        기준: 2026.11.01 ~ 12.01 (매일 아침 08:30 갱신)
       </div>
     </header>
 
     <!-- New Items Banner -->
     <div class="new-banner" id="new-items-banner">
-      <div>🔥 <strong>최신 신규 등록 현장 2건</strong>이 최상단에 우선 배치되었습니다.</div>
+      <div>🔥 <strong>최신 신규 등록 현장 4건</strong>이 최상단에 우선 배치되었습니다.</div>
       <div class="new-banner-chip">기장군 일광읍 문동리(소매점 262㎡) 1건 신규 반영</div>
     </div>
 
     <!-- Mobile KPI Toggle -->
     <button class="kpi-toggle-btn" id="kpi-toggle-btn" onclick="toggleKpi()">
-      <span>📊 11월 현황 요약 (전체 65 · 허가 43 · 착공 22)</span>
+      <span>📊 11월 현황 요약 (전체 69 · 허가 43 · 착공 26)</span>
       <span id="kpi-toggle-arrow">▾</span>
     </button>
 
@@ -256,7 +256,7 @@
     <div class="kpi-grid" id="kpi-grid">
       <div class="kpi-card new">
         <div class="kpi-title">신규 등록 건수 (NEW)</div>
-        <div class="kpi-value" style="color: #ea580c;" id="kpi-new-count">2건</div>
+        <div class="kpi-value" style="color: #ea580c;" id="kpi-new-count">4건</div>
         <div class="kpi-desc">직전 점검 이후 신규 전산 등재 건</div>
       </div>
       <div class="kpi-card pms">
@@ -266,7 +266,7 @@
       </div>
       <div class="kpi-card stc">
         <div class="kpi-title">11월 누적 착공</div>
-        <div class="kpi-value" id="kpi-stc-count">22건</div>
+        <div class="kpi-value" id="kpi-stc-count">26건</div>
         <div class="kpi-desc">대형 4건 · 중동·부전동·재송동 등</div>
       </div>
       <div class="kpi-card highlight">
@@ -279,14 +279,14 @@
     <!-- Filter & Search Controls -->
     <div class="controls-card">
       <div class="filter-tabs" id="tab-group">
-        <button class="tab-btn active" data-filter="all">전체 (65건)</button>
-        <button class="tab-btn tab-new" data-filter="new" style="color: #ea580c;">🔥 신규 (2건)</button>
+        <button class="tab-btn active" data-filter="all">전체 (69건)</button>
+        <button class="tab-btn tab-new" data-filter="new" style="color: #ea580c;">🔥 신규 (4건)</button>
         <button class="tab-btn" data-filter="visited" style="color: #15803d;">✅ 방문 (<span id="visited-tab-count">0</span>건)</button>
         <button class="tab-btn" data-filter="unvisited">미방문 (<span id="unvisited-tab-count">0</span>건)</button>
         <button class="tab-btn" data-filter="pms">허가 (43건)</button>
-        <button class="tab-btn" data-filter="stc">착공 (22건)</button>
+        <button class="tab-btn" data-filter="stc">착공 (26건)</button>
         <button class="tab-btn" data-filter="large">대형 1,000㎡+ (19건)</button>
-        <button class="tab-btn" data-filter="small">소규모 (46건)</button>
+        <button class="tab-btn" data-filter="small">소규모 (50건)</button>
       </div>
       <div class="search-group">
         <select class="select-input" id="sigungu-select">
@@ -396,6 +396,82 @@
     const DATA = [
       {
             "type": "착공",
+            "sigungu": "금정구",
+            "loc": "부산광역시 금정구 남산동 333-20",
+            "bldNm": "남산동 신축허가(단독주택)",
+            "pmsno": "2026-건축과-신축허가-21",
+            "date": "2026-12-01",
+            "purps": "단독주택",
+            "area": 261.45,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "lat": 35.2686817429107,
+            "lng": 129.088205190595,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": ""
+      },
+      {
+            "type": "착공",
+            "sigungu": "기장군",
+            "loc": "부산광역시 기장군 정관읍 예림리 297-1",
+            "bldNm": "정관읍 예림리 신축신고(사무소)",
+            "pmsno": "2026-건축과-신축신고-39",
+            "date": "2026-12-01",
+            "purps": "제1종근린생활시설(사무소)",
+            "area": 9.0,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "lat": 35.3245617796438,
+            "lng": 129.210109810232,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": ""
+      },
+      {
+            "type": "착공",
+            "sigungu": "금정구",
+            "loc": "부산광역시 금정구 두구동 324",
+            "bldNm": "두구동 신축허가(단독주택)",
+            "pmsno": "2026-건축과-신축허가-25",
+            "date": "2026-11-30",
+            "purps": "단독주택",
+            "area": 122.71,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "lat": 35.2921378188783,
+            "lng": 129.112171502622,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": ""
+      },
+      {
+            "type": "착공",
+            "sigungu": "기장군",
+            "loc": "부산광역시 기장군 일광읍 원리 18-9",
+            "bldNm": "일광읍 원리 신축신고(사무소)",
+            "pmsno": "2025-건축과-신축신고-14",
+            "date": "2026-11-30",
+            "purps": "제2종근린생활시설(사무소)",
+            "area": 32.0,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "lat": 35.3068971323796,
+            "lng": 129.244816630846,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": ""
+      },
+      {
+            "type": "착공",
             "sigungu": "강서구",
             "loc": "부산광역시 강서구 명지동 3432-2",
             "bldNm": "명지동 업무시설·근생 착공(25-08 허가)",
@@ -408,7 +484,7 @@
             "isLarge": true,
             "lat": 35.0935534026118,
             "lng": 128.911393632072,
-            "isNew": true,
+            "isNew": false,
             "builder": "",
             "designer": "",
             "supervisor": ""
@@ -427,7 +503,7 @@
             "isLarge": false,
             "lat": 35.2651748831252,
             "lng": 129.225544030529,
-            "isNew": true,
+            "isNew": false,
             "builder": "",
             "designer": "",
             "supervisor": ""

@@ -243,12 +243,12 @@
     <!-- New Items Banner -->
     <div class="new-banner" id="new-items-banner">
       <div>🔥 <strong>최신 신규 등록 현장 1건</strong>이 최상단에 우선 배치되었습니다.</div>
-      <div class="new-banner-chip">기장군 일광읍 문동리(소매점 262㎡) 1건 신규 반영</div>
+      <div class="new-banner-chip">강서구 지사동 명동산업단지(1,553㎡) 1건 신규 반영</div>
     </div>
 
     <!-- Mobile KPI Toggle -->
     <button class="kpi-toggle-btn" id="kpi-toggle-btn" onclick="toggleKpi()">
-      <span>📊 11월 현황 요약 (전체 70 · 허가 44 · 착공 26)</span>
+      <span>📊 누적 현황 요약 (전체 70 · 허가 44 · 착공 26)</span>
       <span id="kpi-toggle-arrow">▾</span>
     </button>
 
@@ -260,19 +260,19 @@
         <div class="kpi-desc">직전 점검 이후 신규 전산 등재 건</div>
       </div>
       <div class="kpi-card pms">
-        <div class="kpi-title">11월 누적 건축허가</div>
+        <div class="kpi-title" id="kpi-pms-title">누적 건축허가</div>
         <div class="kpi-value" id="kpi-pms-count">44건</div>
-        <div class="kpi-desc">대형 16건 · 소규모 28건</div>
+        <div class="kpi-desc" id="kpi-pms-desc">대형 16건 · 소규모 28건</div>
       </div>
       <div class="kpi-card stc">
-        <div class="kpi-title">11월 누적 착공</div>
+        <div class="kpi-title" id="kpi-stc-title">누적 착공</div>
         <div class="kpi-value" id="kpi-stc-count">26건</div>
-        <div class="kpi-desc">대형 4건 · 중동·부전동·재송동 등</div>
+        <div class="kpi-desc" id="kpi-stc-desc">대형 4건 · 소규모 22건</div>
       </div>
       <div class="kpi-card highlight">
         <div class="kpi-title">대형 프로젝트 (1,000㎡ 이상)</div>
         <div class="kpi-value" id="kpi-large-count">20건</div>
-        <div class="kpi-desc">MS데이터센터(6.9만㎡), 중동(1,938㎡) 등</div>
+        <div class="kpi-desc" id="kpi-large-desc">연면적 1,000㎡ 이상 주요 현장</div>
       </div>
     </div>
 
@@ -312,7 +312,8 @@
       </div>
     </div>
 
-    <!-- Sigungu Quick Filter Bar -->
+    <!-- Month & Sigungu Quick Filter Bar -->
+    <div class="sigungu-bar" id="month-bar" style="margin-bottom: 10px;"></div>
     <div class="sigungu-bar" id="sigungu-bar">
       <span class="sigungu-bar-label">📍 구·군별 보기</span>
     </div>
@@ -1727,6 +1728,7 @@
 ];
 
     let currentFilter = 'all';
+    let currentMonth = '';
     let currentSigungu = '';
     let currentKeyword = '';
 
@@ -1800,12 +1802,71 @@
     }
     const tabButtons = document.querySelectorAll('.tab-btn');
     const sigunguSelect = document.getElementById('sigungu-select');
+    const monthBar = document.getElementById('month-bar');
     const sigunguBar = document.getElementById('sigungu-bar');
     const searchInput = document.getElementById('search-input');
+
+    function getMonthKey(item) {
+      return (item.date || '').slice(0, 7);
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym) return '전체';
+      const [y, m] = ym.split('-');
+      return `${parseInt(m, 10)}월`;
+    }
+
+    function renderMonthBar() {
+      const counts = {};
+      DATA.forEach(item => {
+        const ym = getMonthKey(item);
+        if (ym) counts[ym] = (counts[ym] || 0) + 1;
+      });
+      const sortedMonths = Object.keys(counts).sort((a, b) => b.localeCompare(a));
+      let html = '<span class="sigungu-bar-label">📅 월별 보기</span>';
+      html += `<button class="gu-chip ${currentMonth === '' ? 'active' : ''}" data-month="">전체<span class="cnt">${DATA.length}</span></button>`;
+      sortedMonths.forEach(ym => {
+        html += `<button class="gu-chip ${currentMonth === ym ? 'active' : ''}" data-month="${ym}">${formatMonthLabel(ym)}<span class="cnt">${counts[ym]}</span></button>`;
+      });
+      monthBar.innerHTML = html;
+
+      monthBar.querySelectorAll('.gu-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMonth = btn.dataset.month;
+          renderTable();
+        });
+      });
+    }
+
+    function updateMonthSummary() {
+      const base = currentMonth ? DATA.filter(item => getMonthKey(item) === currentMonth) : DATA;
+      const label = currentMonth ? `${formatMonthLabel(currentMonth)} ` : '누적 ';
+      const pms = base.filter(x => x.type === '허가');
+      const stc = base.filter(x => x.type === '착공');
+      const pmsLarge = pms.filter(x => x.isLarge).length;
+      const stcLarge = stc.filter(x => x.isLarge).length;
+      const largeAll = base.filter(x => x.isLarge).length;
+      const newAll = base.filter(x => x.isNew).length;
+
+      document.getElementById('kpi-new-count').textContent = `${newAll}건`;
+      document.getElementById('kpi-pms-title').textContent = `${label}건축허가`;
+      document.getElementById('kpi-pms-count').textContent = `${pms.length}건`;
+      document.getElementById('kpi-pms-desc').textContent = `대형 ${pmsLarge}건 · 소규모 ${pms.length - pmsLarge}건`;
+      document.getElementById('kpi-stc-title').textContent = `${label}착공`;
+      document.getElementById('kpi-stc-count').textContent = `${stc.length}건`;
+      document.getElementById('kpi-stc-desc').textContent = `대형 ${stcLarge}건 · 소규모 ${stc.length - stcLarge}건`;
+      document.getElementById('kpi-large-count').textContent = `${largeAll}건`;
+
+      const toggleSpan = document.querySelector('#kpi-toggle-btn span:first-child');
+      if (toggleSpan) {
+        toggleSpan.textContent = `📊 ${label.trim()} 현황 요약 (전체 ${base.length} · 허가 ${pms.length} · 착공 ${stc.length})`;
+      }
+    }
 
     function renderSigunguBar() {
       const counts = {};
       DATA.forEach(item => {
+        if (currentMonth && getMonthKey(item) !== currentMonth) return;
         if (currentFilter === 'new' && !item.isNew) return;
         if (currentFilter === 'pms' && item.type !== '허가') return;
         if (currentFilter === 'stc' && item.type !== '착공') return;
@@ -1875,15 +1936,18 @@
 
     function renderTable() {
       const visits = loadVisits();
-      const visitedTotal = DATA.filter(item => (visits[getItemKey(item)] || []).length > 0).length;
+      const monthBase = currentMonth ? DATA.filter(item => getMonthKey(item) === currentMonth) : DATA;
+      const visitedTotal = monthBase.filter(item => (visits[getItemKey(item)] || []).length > 0).length;
       const vTab = document.getElementById('visited-tab-count');
       const uvTab = document.getElementById('unvisited-tab-count');
       if (vTab) vTab.textContent = visitedTotal;
-      if (uvTab) uvTab.textContent = DATA.length - visitedTotal;
+      if (uvTab) uvTab.textContent = monthBase.length - visitedTotal;
 
       // 1. 필터링
       const filtered = DATA.filter(item => {
         const isVisited = (visits[getItemKey(item)] || []).length > 0;
+        // Month filter
+        if (currentMonth && getMonthKey(item) !== currentMonth) return false;
         // Tab filter
         if (currentFilter === 'new' && !item.isNew) return false;
         if (currentFilter === 'pms' && item.type !== '허가') return false;
@@ -1912,6 +1976,8 @@
         return true;
       });
 
+      renderMonthBar();
+      updateMonthSummary();
       renderSigunguBar();
 
       // 2. 정렬: 방문완료 탭이면 최근 방문일 최신순, 그 외엔 신규(isNew) 우선 후 허가·착공일 최신순

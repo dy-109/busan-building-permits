@@ -3019,11 +3019,14 @@
 
     function computeContractors() {
       const kw = cKeyword.trim().toLowerCase();
+      const searchAll = kw.length > 0;
       let arr = CONTRACTORS.filter(c => {
-        if (cRegion === 'busan' && c.region !== '부산') return false;
-        if (cRegion === 'gyeongnam' && c.region !== '경남') return false;
-        if (cRegion === 'ulsan' && c.region !== '울산') return false;
-        if (cRegion === 'top' && !c.top100) return false;
+        if (!searchAll) {
+          if (cRegion === 'busan' && c.region !== '부산') return false;
+          if (cRegion === 'gyeongnam' && c.region !== '경남') return false;
+          if (cRegion === 'ulsan' && c.region !== '울산') return false;
+          if (cRegion === 'top' && !c.top100) return false;
+        }
         if (kw) {
           const hay = (c.name + ' ' + (c.ceo || '') + ' ' + c.nkey + ' ' + (c.projects || []).map(p => p.name).join(' ')).toLowerCase();
           if (!hay.includes(kw)) return false;
@@ -3076,7 +3079,7 @@
           <div class="c-card-side">${tel}<span class="c-site-cnt ${n ? 'has' : ''}">${n ? '현장 ' + n + '건' : ''}</span></div>
         </div>`;
       }).join('');
-      document.getElementById('c-count').textContent = `${cFiltered.length.toLocaleString('ko-KR')}개사 중 ${slice.length.toLocaleString('ko-KR')}개 표시`;
+      document.getElementById('c-count').textContent = `${cKeyword ? '전체 지역 검색 · ' : ''}${cFiltered.length.toLocaleString('ko-KR')}개사 중 ${slice.length.toLocaleString('ko-KR')}개 표시`;
       document.getElementById('c-more').style.display = cFiltered.length > cShown ? 'block' : 'none';
       document.getElementById('c-empty').style.display = cFiltered.length ? 'none' : 'block';
     }

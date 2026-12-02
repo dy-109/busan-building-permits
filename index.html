@@ -222,7 +222,7 @@
       .badge { padding: 2px 6px; font-size: 10.5px; }
     }
     .map-wrap { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #f1f5f9; }
-    #modal-map { width: 100%; height: 210px; z-index: 1; }
+    #modal-map { width: 100%; height: 210px; z-index: 1; background: #f2efe9; }
     .map-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: #f8fafc; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .map-bar-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
     .map-bar-btns { display: flex; gap: 6px; }
@@ -603,9 +603,12 @@
             "lat": 35.0935534026118,
             "lng": 128.911393632072,
             "isNew": false,
-            "builder": "",
+            "builder": "이랜드건설",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "builderTel": "1800-8991",
+            "builderAddr": "경기도 용인시 기흥구 흥덕2로87번길 18 B동 308호",
+            "builderNote": "부산 명지 실버스테이 391세대 (공기 약 46개월)"
       },
       {
             "type": "허가",
@@ -2234,6 +2237,61 @@
 
     let modalMap = null;
     let modalMarker = null;
+    let modalMapObserver = null;
+
+    function destroyModalMap() {
+      if (modalMapObserver) {
+        try { modalMapObserver.disconnect(); } catch (e) {}
+        modalMapObserver = null;
+      }
+      if (modalMap) {
+        try { modalMap.remove(); } catch (e) {}
+      }
+      modalMap = null;
+      modalMarker = null;
+    }
+
+    function syncModalMapSize() {
+      if (!modalMap) return;
+      try { modalMap.invalidateSize({ animate: false }); } catch (e) {}
+    }
+
+    // 모달을 열 때마다 지도를 새로 만들어 컨테이너 폭을 정확히 잡는다.
+    // (모달 레이아웃·스크롤바가 늦게 잡히면 오른쪽 타일이 비어 회색으로 남는 문제 방지)
+    function drawModalMap(item) {
+      destroyModalMap();
+      const el = document.getElementById('modal-map');
+      if (!el || !window.L) return;
+      modalMap = L.map(el, { zoomControl: true, trackResize: true, fadeAnimation: false })
+        .setView([item.lat, item.lng], 16, { animate: false });
+      const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        updateWhenIdle: false,
+        keepBuffer: 4,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(modalMap);
+      // 한 번 실패한 타일은 1회 재요청 (실패한 칸이 회색으로 남지 않도록)
+      tileLayer.on('tileerror', (ev) => {
+        const t = ev.tile;
+        if (!t || t.dataset.retried) return;
+        t.dataset.retried = '1';
+        setTimeout(() => { if (t.src) t.src = t.src; }, 1200);
+      });
+      modalMarker = L.marker([item.lat, item.lng]).addTo(modalMap);
+      modalMarker.bindPopup(`<strong>${item.loc.replace('부산광역시 ', '')}</strong>`, { autoPan: false }).openPopup();
+      syncModalMapSize();
+      [150, 400, 900].forEach(ms => setTimeout(() => {
+        if (!modalMap) return;
+        syncModalMapSize();
+        modalMarker.setLatLng([item.lat, item.lng]);
+      }, ms));
+      if (window.ResizeObserver) {
+        try {
+          modalMapObserver = new ResizeObserver(() => syncModalMapSize());
+          modalMapObserver.observe(el);
+        } catch (e) {}
+      }
+    }
 
     function openDetail(idx) {
       const item = (window.__VISIBLE_ITEMS__ || [])[idx];
@@ -2324,21 +2382,7 @@
       document.getElementById('detail-modal').classList.add('open');
 
       if (item.lat && item.lng && window.L) {
-        setTimeout(() => {
-          if (!modalMap) {
-            modalMap = L.map('modal-map', { zoomControl: true }).setView([item.lat, item.lng], 16);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-              maxZoom: 19,
-              attribution: '&copy; OpenStreetMap'
-            }).addTo(modalMap);
-            modalMarker = L.marker([item.lat, item.lng]).addTo(modalMap);
-          } else {
-            modalMap.setView([item.lat, item.lng], 16);
-            modalMarker.setLatLng([item.lat, item.lng]);
-          }
-          modalMarker.bindPopup(`<strong>${item.loc.replace('부산광역시 ', '')}</strong>`).openPopup();
-          modalMap.invalidateSize();
-        }, 80);
+        setTimeout(() => { drawModalMap(item); }, 60);
       }
     }
 
@@ -2412,6 +2456,7 @@
 
     function closeModal() {
       document.getElementById('detail-modal').classList.remove('open');
+      destroyModalMap();
     }
 
     document.addEventListener('keydown', (e) => {

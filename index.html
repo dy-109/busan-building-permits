@@ -138,6 +138,8 @@
     .badge-stc { background: #d1fae5; color: #065f46; }
     .badge-large { background: #fee2e2; color: #991b1b; margin-left: 4px; }
     .badge-new { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; margin-right: 4px; font-weight: 800; }
+    .badge-transition { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; margin-left: 4px; font-weight: 800; }
+    .badge-updated { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; margin-left: 4px; font-weight: 800; }
     .area-cell { font-weight: 700; font-variant-numeric: tabular-nums; }
 
     /* Naver Map Button */
@@ -186,7 +188,7 @@
     .visit-chip button { border: none; background: none; color: #dc2626; font-weight: 700; cursor: pointer; font-size: 13px; line-height: 1; padding: 0 2px; }
     .visit-empty { font-size: 12px; color: #64748b; margin-top: 8px; }
     .m-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .m-card-left { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow: hidden; }
+    .m-card-left { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; row-gap: 4px; min-width: 0; }
     .m-card-gu { font-size: 13px; font-weight: 700; color: #1e293b; white-space: nowrap; }
     .m-card-date { font-size: 12px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
     .m-card-loc { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 6px; line-height: 1.35; }
@@ -338,6 +340,7 @@
       <div class="filter-tabs" id="tab-group">
         <button class="tab-btn active" data-filter="all">전체 (69건)</button>
         <button class="tab-btn tab-new" data-filter="new" style="color: #ea580c;">🔥 신규 (1건)</button>
+        <button class="tab-btn" data-filter="updated" style="color: #0f766e;">📝 업데이트 (1건)</button>
         <button class="tab-btn" data-filter="visited" style="color: #15803d;">✅ 방문 (<span id="visited-tab-count">0</span>건)</button>
         <button class="tab-btn" data-filter="unvisited">미방문 (<span id="unvisited-tab-count">0</span>건)</button>
         <button class="tab-btn" data-filter="pms">허가 (43건)</button>
@@ -514,6 +517,31 @@
       },
       {
             "type": "착공",
+            "sigungu": "강서구",
+            "loc": "부산광역시 강서구 명지동 3432-2",
+            "bldNm": "명지동 업무시설·근생 착공(25-08 허가)",
+            "pmsno": "2025-건축과-신축허가-19",
+            "date": "2026-11-27",
+            "purps": "업무시설·근린생활시설",
+            "area": 66720.08,
+            "floors": "",
+            "strct": "",
+            "isLarge": true,
+            "lat": 35.0935534026118,
+            "lng": 128.911393632072,
+            "isNew": false,
+            "builder": "이랜드건설",
+            "designer": "",
+            "supervisor": "",
+            "isTransition": true,
+            "isUpdated": true,
+            "updateNote": "시공사 보강: 이랜드건설(부산 명지 실버스테이, 391세대)",
+            "builderTel": "1800-8991",
+            "builderAddr": "경기도 용인시 기흥구 흥덕2로87번길 18 B동 308호",
+            "builderNote": "부산 명지 실버스테이 391세대 (공기 약 46개월)"
+      },
+      {
+            "type": "착공",
             "sigungu": "금정구",
             "loc": "부산광역시 금정구 남산동 333-20",
             "bldNm": "남산동 신축허가(단독주택)",
@@ -529,7 +557,8 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "착공",
@@ -548,7 +577,8 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "착공",
@@ -567,7 +597,8 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "착공",
@@ -586,29 +617,8 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
-      },
-      {
-            "type": "착공",
-            "sigungu": "강서구",
-            "loc": "부산광역시 강서구 명지동 3432-2",
-            "bldNm": "명지동 업무시설·근생 착공(25-08 허가)",
-            "pmsno": "2025-건축과-신축허가-19",
-            "date": "2026-11-27",
-            "purps": "업무시설·근린생활시설",
-            "area": 66720.08,
-            "floors": "",
-            "strct": "",
-            "isLarge": true,
-            "lat": 35.0935534026118,
-            "lng": 128.911393632072,
-            "isNew": false,
-            "builder": "이랜드건설",
-            "designer": "",
             "supervisor": "",
-            "builderTel": "1800-8991",
-            "builderAddr": "경기도 용인시 기흥구 흥덕2로87번길 18 B동 308호",
-            "builderNote": "부산 명지 실버스테이 391세대 (공기 약 46개월)"
+            "isTransition": true
       },
       {
             "type": "허가",
@@ -798,7 +808,8 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "착공",
@@ -817,7 +828,8 @@
             "isNew": false,
             "builder": "",
             "designer": "주식회사에이원건축사사무소",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "착공",
@@ -836,7 +848,8 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "착공",
@@ -874,7 +887,9 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true,
+            "permitDate": "2026-11-18"
       },
       {
             "type": "착공",
@@ -1007,7 +1022,8 @@
             "isNew": false,
             "builder": "",
             "designer": "세화 건축사사무소",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "허가",
@@ -1159,7 +1175,9 @@
             "isNew": false,
             "builder": "",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true,
+            "permitDate": "2026-11-10"
       },
       {
             "type": "허가",
@@ -1425,7 +1443,8 @@
             "isNew": false,
             "builder": "",
             "designer": "(주)종합건축사사무소 세온",
-            "supervisor": ""
+            "supervisor": "",
+            "isTransition": true
       },
       {
             "type": "허가",
@@ -1956,6 +1975,7 @@
       DATA.forEach(item => {
         if (currentMonth && getMonthKey(item) !== currentMonth) return;
         if (currentFilter === 'new' && !item.isNew) return;
+        if (currentFilter === 'updated' && !item.isUpdated) return;
         if (currentFilter === 'pms' && item.type !== '허가') return;
         if (currentFilter === 'stc' && item.type !== '착공') return;
         if (currentFilter === 'large' && !item.isLarge) return;
@@ -2038,6 +2058,7 @@
         if (currentMonth && getMonthKey(item) !== currentMonth) return false;
         // Tab filter
         if (currentFilter === 'new' && !item.isNew) return false;
+        if (currentFilter === 'updated' && !item.isUpdated) return false;
         if (currentFilter === 'pms' && item.type !== '허가') return false;
         if (currentFilter === 'stc' && item.type !== '착공') return false;
         if (currentFilter === 'large' && !item.isLarge) return false;
@@ -2087,6 +2108,7 @@
           const db = b.type === '착공' ? Math.abs(dayDiff(b.date) || 0) : 999999;
           if (da !== db) return da - db;
           if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+          if (a.isUpdated !== b.isUpdated) return a.isUpdated ? -1 : 1;
           return b.date.localeCompare(a.date);
         }
         if (sortMode === 'area') {
@@ -2095,8 +2117,8 @@
           if (aa !== ab) return ab - aa;
           return b.date.localeCompare(a.date);
         }
-        if (a.isNew && !b.isNew) return -1;
-        if (!a.isNew && b.isNew) return 1;
+        const pri = it => it.isNew ? 2 : (it.isUpdated ? 1 : 0);
+        if (pri(a) !== pri(b)) return pri(b) - pri(a);
         return b.date.localeCompare(a.date);
       });
 
@@ -2132,7 +2154,9 @@
           <div class="m-card-top">
             <div class="m-card-left">
               ${item.isNew ? '<span class="badge badge-new">신규</span>' : ''}
+              ${item.isTransition ? '<span class="badge badge-transition">🔄 착공전환</span>' : ''}
               <span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>
+              ${item.isUpdated ? '<span class="badge badge-updated">📝 업데이트</span>' : ''}
               ${ddayBadge(item)}
               ${item.isLarge ? '<span class="badge badge-large">대형</span>' : ''}
               ${hasMemo ? '<span class="badge badge-memo">📝</span>' : ''}
@@ -2177,7 +2201,9 @@
         <tr class="${item.isNew ? 'row-new' : ''} ${vCount ? 'row-visited' : ''}" onclick="openDetail(${idx})">
           <td class="col-badges">
             ${item.isNew ? '<span class="badge badge-new">신규</span>' : ''}
+            ${item.isTransition ? '<span class="badge badge-transition">🔄 착공전환</span>' : ''}
             <span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>
+            ${item.isUpdated ? '<span class="badge badge-updated">📝 업데이트</span>' : ''}
             ${ddayBadge(item)}
             ${item.isLarge ? '<span class="badge badge-large">대형</span>' : ''}
             ${vCount ? `<span class="badge badge-visited">✅ ${vCount}회</span>` : ''}
@@ -2279,7 +2305,9 @@
       if (!item) return;
       const badgesHtml = `
         ${item.isNew ? '<span class="badge badge-new">신규</span>' : ''}
+        ${item.isTransition ? '<span class="badge badge-transition">🔄 착공전환</span>' : ''}
         <span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>
+        ${item.isUpdated ? '<span class="badge badge-updated">📝 업데이트</span>' : ''}
         ${ddayBadge(item)}
         ${item.isLarge ? '<span class="badge badge-large">대형</span>' : ''}
       `;
@@ -2291,7 +2319,7 @@
       const concText = conc ? `약 ${fmtNum(conc.mid)}㎥ (추정)` : '';
       const rows = [
         ['구·군', item.sigungu],
-        ['허가·착공일', item.date],
+        [item.permitDate ? '허가일 → 착공일' : '허가·착공일', item.permitDate ? `${item.permitDate} → ${item.date}` : item.date],
         ['허가일련번호', item.pmsno],
         ['건물명/내용', item.bldNm && item.bldNm !== '-' ? item.bldNm : ''],
         ['주용도', item.purps],
@@ -2303,6 +2331,7 @@
         ['감리자', item.supervisor],
         ['예상 레미콘', concText]
       ];
+      if (item.updateNote) rows.push(['업데이트 내용', item.updateNote]);
       document.getElementById('modal-detail-grid').innerHTML = rows.map(([k, v]) => {
         if (k === '시공사 연락처') {
           if (!item.builder) {
@@ -2558,6 +2587,7 @@
       DATA.forEach(item => {
         if (currentMonth && getMonthKey(item) !== currentMonth) return;
         if (currentFilter === 'new' && !item.isNew) return;
+        if (currentFilter === 'updated' && !item.isUpdated) return;
         if (currentFilter === 'pms' && item.type !== '허가') return;
         if (currentFilter === 'stc' && item.type !== '착공') return;
         if (currentFilter === 'large' && !item.isLarge) return;

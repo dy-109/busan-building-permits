@@ -2470,7 +2470,7 @@
       if (n === null || isNaN(n)) return null;
       if (n > 0) return { text: 'D-' + n, cls: n <= 7 ? 'dday-soon' : 'dday-future', title: '오늘부터 ' + n + '일 후 착공 예정' };
       if (n === 0) return { text: 'D-Day', cls: 'dday-today', title: '오늘 착공' };
-      return { text: '착공 +' + (-n) + '일', cls: 'dday-past', title: Math.abs(n) + '일 전 착공' };
+      return { text: '+' + (-n) + '일', cls: 'dday-past', title: Math.abs(n) + '일 전 착공' };
     }
     function ddayBadge(item) {
       const info = ddayInfo(item);

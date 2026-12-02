@@ -2976,8 +2976,14 @@
         .replace(/\(주\)|주식회사|㈜|\(유\)|유한회사|\(합자\)|합자회사/g, '')
         .replace(/[\s.,'"\[\]()]/g, '');
     }
+    const C_ALIAS = {
+      'HJ중공업': '에이치제이중공업', 'GS건설': '지에스건설', 'IPARK현대산업개발': '아이파크현대산업개발',
+      'HDC현대산업개발': '아이파크현대산업개발', 'DL이앤씨': '디엘이앤씨', 'KCC건설': '케이씨씨건설',
+      'SK에코플랜트': '에스케이에코플랜트', '효성': '효성중공업', 'HLD&I': '에이치엘디앤아이한라'
+    };
+    function cBuilderKey(b) { const n = cNorm(b); return C_ALIAS[n] || n; }
     const SITE_COUNT = {};
-    DATA.forEach(it => { if (it.builder) { const k = cNorm(it.builder); SITE_COUNT[k] = (SITE_COUNT[k] || 0) + 1; } });
+    DATA.forEach(it => { if (it.builder) { const k = cBuilderKey(it.builder); SITE_COUNT[k] = (SITE_COUNT[k] || 0) + 1; } });
 
     function fmtSfa(v) {
       if (!v) return '미공시';
@@ -2996,7 +3002,7 @@
       return (c.top100 ? '전국 ' : l + ' ') + c.rank.toLocaleString('ko-KR') + '위';
     }
     function cSiteCount(c) { return (SITE_COUNT[c.nkey] || 0) + ((c.projects || []).length); }
-    function cSitesOf(c) { return DATA.filter(it => it.builder && cNorm(it.builder) === c.nkey); }
+    function cSitesOf(c) { return DATA.filter(it => it.builder && cBuilderKey(it.builder) === c.nkey); }
 
     function initContractors() {
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v.toLocaleString('ko-KR'); };

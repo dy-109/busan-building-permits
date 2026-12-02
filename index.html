@@ -226,6 +226,61 @@
     .map-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: #f8fafc; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .map-bar-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
     .map-bar-btns { display: flex; gap: 6px; }
+
+    /* ===== ① 착공 D-Day 뱃지 ===== */
+    .badge.dday-future { background: #e0f2fe; color: #075985; }
+    .badge.dday-soon { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .badge.dday-today { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .badge.dday-past { background: #f1f5f9; color: #475569; }
+
+    /* ===== ② 예상 레미콘 ===== */
+    .conc-cell { font-size: 12.5px; white-space: nowrap; color: #0f766e; font-weight: 700; }
+    .conc-cell .conc-sub { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 500; }
+
+    /* ===== ④ 동선 담기 ===== */
+    .pick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; border: 1px dashed #cbd5e1; background: #fff; color: #64748b; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .pick-btn:hover { border-color: #93c5fd; color: #1d4ed8; }
+    .pick-btn.on { background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; }
+    .m-card-meta { display: block; margin-bottom: 8px; }
+    .m-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .route-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%) translateY(160%); width: calc(100% - 24px); max-width: 560px; background: #0f172a; color: #fff; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 10px 25px rgba(15,23,42,0.35); z-index: 950; transition: transform 0.22s ease; }
+    .route-bar.show { transform: translateX(-50%) translateY(0); }
+    .route-bar-label { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .route-bar-label strong { color: #fbbf24; font-size: 15px; }
+    .route-bar-actions { display: flex; align-items: center; gap: 6px; }
+    .route-bar-btn { background: #2563eb; color: #fff; border: none; border-radius: 9px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .route-bar-clear { background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 9px; width: 32px; height: 32px; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+    body.has-route-bar { padding-bottom: 88px; }
+    .route-summary { font-size: 12.5px; color: #64748b; margin-top: 4px; }
+    .route-list { display: flex; flex-direction: column; gap: 10px; }
+    .route-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .route-no { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .route-main { flex: 1; min-width: 0; }
+    .route-name { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.3; word-break: break-word; }
+    .route-meta { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+    .route-leg { font-size: 11.5px; color: #1d4ed8; font-weight: 600; margin-top: 2px; }
+    .route-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; align-items: flex-end; }
+    .route-empty { font-size: 13px; color: #64748b; text-align: center; padding: 20px; }
+
+    /* ===== ⑤ 시공사 연락처 ===== */
+    .contact-line { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; font-size: 12.5px; }
+    .tel-link { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+    .addr-text { color: #334155; }
+    .contact-note { color: #64748b; font-size: 11.5px; }
+    .contact-none { color: #94a3b8; font-size: 11.5px; margin-left: 4px; }
+
+    /* ===== ⑥ 거리뷰 ===== */
+    .roadview-btn { display: inline-flex; align-items: center; gap: 3px; background: #fee500; color: #3c1e1e !important; text-decoration: none; padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #f2d900; }
+    .roadview-btn:hover { background: #ffec3d; }
+
+    @media (max-width: 768px) {
+      .only-desktop { display: none !important; }
+      .route-row { flex-wrap: wrap; }
+      .route-actions { flex-direction: row; width: 100%; justify-content: flex-end; }
+      .route-bar { bottom: 10px; }
+      .route-bar-btn { padding: 8px 10px; font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -312,10 +367,17 @@
       </div>
     </div>
 
-    <!-- Month & Sigungu Quick Filter Bar -->
+    <!-- Month / Sigungu / Purpose / Sort Quick Filter Bars -->
     <div class="sigungu-bar" id="month-bar" style="margin-bottom: 10px;"></div>
     <div class="sigungu-bar" id="sigungu-bar">
       <span class="sigungu-bar-label">📍 구·군별 보기</span>
+    </div>
+    <div class="sigungu-bar" id="purps-bar"></div>
+    <div class="sigungu-bar" id="sort-bar" style="margin-bottom: 10px;">
+      <span class="sigungu-bar-label">↕ 정렬</span>
+      <button class="gu-chip active" data-sort="latest">최신순(신규 우선)</button>
+      <button class="gu-chip" data-sort="dday">착공 임박순</button>
+      <button class="gu-chip" data-sort="area">연면적 큰순</button>
     </div>
 
     <!-- Data Table -->
@@ -327,6 +389,8 @@
             <th>구·군</th>
             <th>주소 (클릭 시 상세 정보)</th>
             <th>허가·착공일</th>
+            <th>예상 레미콘</th>
+            <th>동선·로드뷰</th>
           </tr>
         </thead>
         <tbody id="table-body">
@@ -342,6 +406,38 @@
     <div class="mobile-list" id="mobile-list"></div>
     <div id="mobile-empty-state" class="empty-state" style="display: none;">
       조건에 일치하는 건축허가 및 착공 내역이 없습니다.
+    </div>
+  </div>
+
+  <!-- Route (floating) Bar -->
+  <div class="route-bar" id="route-bar">
+    <span class="route-bar-label">🧭 선택 <strong id="route-bar-count">0</strong>곳</span>
+    <div class="route-bar-actions">
+      <button type="button" class="route-bar-btn" onclick="openRoutePlanner(event)">가까운 순 동선 보기</button>
+      <button type="button" class="route-bar-clear" onclick="clearPicks(event)" title="선택 비우기">✕</button>
+    </div>
+  </div>
+
+  <!-- Route Modal -->
+  <div class="modal-backdrop" id="route-modal" onclick="if(event.target===this) closeRouteModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">🧭 현장 동선 (가까운 순)</div>
+          <div id="route-summary" class="route-summary"></div>
+        </div>
+        <button class="modal-close" onclick="closeRouteModal()" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="route-list" class="route-list"></div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <button class="tab-btn" onclick="clearPicks(event)">선택 비우기</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="tab-btn only-desktop" onclick="openRouteAll(event)">순서대로 길찾기 열기</button>
+          <button class="tab-btn active" onclick="closeRouteModal()">닫기</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1552,7 +1648,10 @@
             "isNew": false,
             "builder": "HJ중공업",
             "designer": "",
-            "supervisor": ""
+            "supervisor": "",
+            "builderTel": "051-410-3114",
+            "builderAddr": "부산광역시 영도구 태종로 233",
+            "builderNote": "건설부문 서울사무소 02-450-8114"
       },
       {
             "type": "허가",
@@ -1647,7 +1746,10 @@
             "isNew": false,
             "builder": "에스아이엘산업(주)",
             "designer": "루가건축사사무소",
-            "supervisor": "루가 건축사사무소"
+            "supervisor": "루가 건축사사무소",
+            "builderTel": "051-531-0007",
+            "builderAddr": "부산광역시 동래구 명안로 68 (명장동)",
+            "builderNote": ""
       },
       {
             "type": "허가",
@@ -1960,6 +2062,9 @@
         // Sigungu filter
         if (currentSigungu && item.sigungu !== currentSigungu) return false;
 
+        // Purpose filter
+        if (currentPurps && purposeGroup(item) !== currentPurps) return false;
+
         // Keyword filter
         if (currentKeyword) {
           const kw = currentKeyword.toLowerCase();
@@ -1979,8 +2084,10 @@
       renderMonthBar();
       updateMonthSummary();
       renderSigunguBar();
+      renderPurpsBar();
+      renderRouteBar();
 
-      // 2. 정렬: 방문완료 탭이면 최근 방문일 최신순, 그 외엔 신규(isNew) 우선 후 허가·착공일 최신순
+      // 2. 정렬: 방문완료 탭이면 최근 방문일 최신순, 착공 임박순이면 착공 건을 가까운 날짜 우선
       filtered.sort((a, b) => {
         if (currentFilter === 'visited') {
           const listA = visits[getItemKey(a)] || [];
@@ -1988,6 +2095,19 @@
           const va = listA.length ? listA[listA.length - 1] : '';
           const vb = listB.length ? listB[listB.length - 1] : '';
           if (va !== vb) return vb.localeCompare(va);
+        }
+        if (sortMode === 'dday') {
+          const da = a.type === '착공' ? Math.abs(dayDiff(a.date) || 0) : 999999;
+          const db = b.type === '착공' ? Math.abs(dayDiff(b.date) || 0) : 999999;
+          if (da !== db) return da - db;
+          if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+          return b.date.localeCompare(a.date);
+        }
+        if (sortMode === 'area') {
+          const aa = a.area || 0;
+          const ab = b.area || 0;
+          if (aa !== ab) return ab - aa;
+          return b.date.localeCompare(a.date);
         }
         if (a.isNew && !b.isNew) return -1;
         if (!a.isNew && b.isNew) return 1;
@@ -2018,13 +2138,16 @@
         const visitLabel = vCount ? `✅ ${lastV.slice(5)}${vCount > 1 ? ' (' + vCount + '회)' : ''}` : '+ 방문';
         const shortLoc = item.loc.replace('부산광역시 ', '').replace(item.sigungu + ' ', '');
         const areaStr = item.area ? item.area.toLocaleString() + '㎡' : '';
-        const metaStr = [item.purps, areaStr].filter(Boolean).join(' · ');
+        const conc = concreteEstimate(item);
+        const picked = routeSel.indexOf(itemKey) >= 0;
+        const metaStr = [item.purps, areaStr, conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ');
         return `
         <div class="m-card ${item.isNew ? 'row-new' : ''} ${vCount ? 'row-visited' : ''}" onclick="openDetail(${idx})">
           <div class="m-card-top">
             <div class="m-card-left">
               ${item.isNew ? '<span class="badge badge-new">신규</span>' : ''}
               <span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>
+              ${ddayBadge(item)}
               ${item.isLarge ? '<span class="badge badge-large">대형</span>' : ''}
               ${hasMemo ? '<span class="badge badge-memo">📝</span>' : ''}
               <span class="m-card-gu">${item.sigungu}</span>
@@ -2032,8 +2155,9 @@
             <span class="m-card-date">${item.date}</span>
           </div>
           <div class="m-card-loc">${shortLoc}</div>
-          <div class="m-card-bottom">
-            <span class="m-card-meta">${metaStr}</span>
+          <div class="m-card-meta">${metaStr}</div>
+          <div class="m-card-actions">
+            <button type="button" class="pick-btn ${picked ? 'on' : ''}" onclick="togglePick(event, '${escJs(itemKey)}')">${picked ? '✓ 동선' : '+ 동선'}</button>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
               <button type="button" class="visit-btn ${vCount ? 'checked' : ''}" onclick="addVisitQuick(event, '${itemKey.replace(/'/g, "\\'")}')">
                 ${visitLabel}
@@ -2048,6 +2172,7 @@
                 </svg>
                 <span>길찾기</span>
               </a>
+              <a href="${roadviewUrl(item)}" target="_blank" rel="noopener noreferrer" class="roadview-btn" onclick="event.stopPropagation()">로드뷰</a>
             </div>
           </div>
         </div>
@@ -2061,11 +2186,13 @@
         const vCount = vList.length;
         const lastV = vCount ? vList[vCount - 1] : '';
         const visitLabel = vCount ? `✅ ${lastV.slice(5)}${vCount > 1 ? ' (' + vCount + '회)' : ''}` : '+ 방문';
+        const picked = routeSel.indexOf(itemKey) >= 0;
         return `
         <tr class="${item.isNew ? 'row-new' : ''} ${vCount ? 'row-visited' : ''}" onclick="openDetail(${idx})">
           <td class="col-badges">
             ${item.isNew ? '<span class="badge badge-new">신규</span>' : ''}
             <span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>
+            ${ddayBadge(item)}
             ${item.isLarge ? '<span class="badge badge-large">대형</span>' : ''}
             ${vCount ? `<span class="badge badge-visited">✅ ${vCount}회</span>` : ''}
             ${hasMemo ? '<span class="badge badge-memo">📝</span>' : ''}
@@ -2092,6 +2219,13 @@
             </div>
           </td>
           <td class="date-cell"><strong>${item.date}</strong></td>
+          <td class="conc-cell">${concreteBadge(item)}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="pick-btn ${picked ? 'on' : ''}" onclick="togglePick(event, '${escJs(itemKey)}')">${picked ? '✓ 담김' : '+ 담기'}</button>
+              <a href="${roadviewUrl(item)}" target="_blank" rel="noopener noreferrer" class="roadview-btn" onclick="event.stopPropagation()">로드뷰</a>
+            </div>
+          </td>
         </tr>
       `}).join('');
     }
@@ -2105,12 +2239,15 @@
       const badgesHtml = `
         ${item.isNew ? '<span class="badge badge-new">신규</span>' : ''}
         <span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>
+        ${ddayBadge(item)}
         ${item.isLarge ? '<span class="badge badge-large">대형</span>' : ''}
       `;
       document.getElementById('modal-badges').innerHTML = badgesHtml;
       document.getElementById('modal-title').textContent = item.loc;
 
       const scaleText = [item.floors, item.strct].filter(Boolean).join(' · ');
+      const conc = concreteEstimate(item);
+      const concText = conc ? `약 ${fmtNum(conc.mid)}㎥ (추정)` : '';
       const rows = [
         ['구·군', item.sigungu],
         ['허가·착공일', item.date],
@@ -2120,13 +2257,31 @@
         ['연면적', item.area ? item.area.toLocaleString() + ' ㎡' : ''],
         ['규모(층수/구조)', scaleText],
         ['시공사', item.builder],
+        ['시공사 연락처', ''],
         ['설계자', item.designer],
-        ['감리자', item.supervisor]
+        ['감리자', item.supervisor],
+        ['예상 레미콘', concText]
       ];
-      document.getElementById('modal-detail-grid').innerHTML = rows.map(([k, v]) => `
-        <div class="detail-label">${k}</div>
-        <div class="detail-val ${v ? '' : 'empty'}">${v || '미공시 / 확인 안 됨'}</div>
-      `).join('');
+      document.getElementById('modal-detail-grid').innerHTML = rows.map(([k, v]) => {
+        if (k === '시공사 연락처') {
+          if (!item.builder) {
+            return `<div class="detail-label">${k}</div><div class="detail-val empty">시공사 미공시</div>`;
+          }
+          if (!item.builderTel && !item.builderAddr) {
+            return `<div class="detail-label">${k}</div><div class="detail-val empty">연락처 확인 안 됨 (공개정보 미확인)</div>`;
+          }
+          const telHtml = item.builderTel ? `<a href="tel:${String(item.builderTel).replace(/[^0-9+]/g, '')}" class="tel-link">☎ ${item.builderTel}</a>` : '';
+          return `<div class="detail-label">${k}</div><div class="detail-val"><div class="contact-line">${telHtml}${item.builderAddr ? `<span class="addr-text">${item.builderAddr}</span>` : ''}${item.builderNote ? `<span class="contact-note">${item.builderNote}</span>` : ''}</div></div>`;
+        }
+        if (k === '예상 레미콘') {
+          if (!conc) {
+            return `<div class="detail-label">${k}</div><div class="detail-val empty">연면적 미공시</div>`;
+          }
+          const basis = `산출 기준 ${conc.basis} ${fmtNum(conc.lo)}~${fmtNum(conc.hi)}㎥ · 실제 설계와 다를 수 있음`;
+          return `<div class="detail-label">${k}</div><div class="detail-val"><strong>${concText}</strong><span class="contact-note" style="display:block; margin-top:2px;">${basis}</span></div>`;
+        }
+        return `<div class="detail-label">${k}</div><div class="detail-val ${v ? '' : 'empty'}">${v || '미공시 / 확인 안 됨'}</div>`;
+      }).join('');
 
       const dname = encodeURIComponent(item.loc);
       const fallbackUrl = "https://m.map.naver.com/route.naver?menu=route&ename=" + dname + "&ex=" + item.lng + "&ey=" + item.lat + "&pathType=0&showMap=true";
@@ -2144,6 +2299,7 @@
              target="_blank" rel="noopener noreferrer" class="naver-btn" style="padding: 4px 10px; font-size: 11.5px;">
             <span>길찾기</span>
           </a>
+          <a href="${roadviewUrl(item)}" target="_blank" rel="noopener noreferrer" class="roadview-btn" style="padding: 4px 10px; font-size: 11.5px;">로드뷰</a>
         `;
       } else {
         mapWrap.style.display = 'none';
@@ -2154,6 +2310,7 @@
            target="_blank" rel="noopener noreferrer" class="naver-btn" style="padding: 7px 14px; font-size: 13px;">
           <span>네이버 지도 길찾기</span>
         </a>
+        <a href="${roadviewUrl(item)}" target="_blank" rel="noopener noreferrer" class="roadview-btn" style="padding: 7px 12px; font-size: 13px;">로드뷰</a>
         <button class="tab-btn" onclick="closeModal()">닫기</button>
       `;
       currentModalKey = getItemKey(item);
@@ -2276,6 +2433,250 @@
     searchInput.addEventListener('input', (e) => {
       currentKeyword = e.target.value.trim();
       renderTable();
+    });
+
+    /* ===================== 확장 기능 ===================== */
+    let sortMode = 'latest';
+    let currentPurps = '';
+    const ROUTE_KEY = 'busan_permits_route_v1';
+    let routeSel = [];
+    try {
+      const rawSel = JSON.parse(localStorage.getItem(ROUTE_KEY) || '[]');
+      if (Array.isArray(rawSel)) routeSel = rawSel.filter(k => typeof k === 'string');
+    } catch (e) { routeSel = []; }
+
+    const BS = String.fromCharCode(92);
+    function escJs(s) { return String(s == null ? '' : s).split(BS).join(BS + BS).split("'").join(BS + "'"); }
+    function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+    function roadviewUrl(item) { return 'https://map.kakao.com/link/roadview/' + item.lat + ',' + item.lng; }
+
+    /* ① 착공 D-Day */
+    function kstNow() {
+      const now = new Date();
+      return new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+    }
+    function dayDiff(dateStr) {
+      if (!dateStr) return null;
+      const n = kstNow();
+      const today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+      const parts = String(dateStr).split('-').map(Number);
+      if (parts.length < 3 || parts.some(isNaN)) return null;
+      const target = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      return Math.round((target - today) / 86400000);
+    }
+    function ddayInfo(item) {
+      if (!item || item.type !== '착공') return null;
+      const n = dayDiff(item.date);
+      if (n === null || isNaN(n)) return null;
+      if (n > 0) return { text: 'D-' + n, cls: n <= 7 ? 'dday-soon' : 'dday-future', title: '오늘부터 ' + n + '일 후 착공 예정' };
+      if (n === 0) return { text: 'D-Day', cls: 'dday-today', title: '오늘 착공' };
+      return { text: '착공 +' + (-n) + '일', cls: 'dday-past', title: Math.abs(n) + '일 전 착공' };
+    }
+    function ddayBadge(item) {
+      const info = ddayInfo(item);
+      return info ? `<span class="badge ${info.cls}" title="${info.title}">${info.text}</span>` : '';
+    }
+
+    /* ② 예상 레미콘(참고치) */
+    function concreteEstimate(item) {
+      const area = Number(item && item.area) || 0;
+      if (!area) return null;
+      const purps = (item.purps || '');
+      const strct = (item.strct || '');
+      const isSteel = /철골|스틸/.test(strct);
+      const isWood = /목구조|한옥/.test(strct);
+      let lo, hi, basis;
+      if (/공장|창고/.test(purps)) {
+        if (isSteel) { lo = 0.25; hi = 0.35; basis = '철골 공장·창고 0.25~0.35㎥/㎡'; }
+        else { lo = 0.35; hi = 0.45; basis = '공장·창고 0.35~0.45㎥/㎡'; }
+      } else if (/공동주택|주상복합|아파트/.test(purps)) {
+        lo = 0.45; hi = 0.55; basis = '공동주택·주상복합 0.45~0.55㎥/㎡';
+      } else if (/단독주택/.test(purps)) {
+        if (isWood) { lo = 0.20; hi = 0.30; basis = '목구조 단독주택 0.20~0.30㎥/㎡'; }
+        else { lo = 0.35; hi = 0.45; basis = '단독주택 0.35~0.45㎥/㎡'; }
+      } else if (/근린생활|상가|판매|업무/.test(purps)) {
+        lo = 0.45; hi = 0.55; basis = '근생·업무시설 0.45~0.55㎥/㎡';
+      } else {
+        lo = 0.35; hi = 0.45; basis = '기타 시설 0.35~0.45㎥/㎡';
+      }
+      return { mid: Math.round(area * (lo + hi) / 2), lo: Math.round(area * lo), hi: Math.round(area * hi), basis: basis };
+    }
+    function concreteBadge(item) {
+      const c = concreteEstimate(item);
+      return c ? '약 ' + fmtNum(c.mid) + '㎥' : '-';
+    }
+
+    /* ③ 용도별 필터 */
+    const PURPS_GROUPS = [
+      { key: 'all', label: '전체' },
+      { key: 'factory', label: '공장·창고' },
+      { key: 'apart', label: '공동·주상복합' },
+      { key: 'commercial', label: '근생·상가' },
+      { key: 'house', label: '단독주택' },
+      { key: 'etc', label: '기타' }
+    ];
+    function purposeGroup(item) {
+      const p = (item && item.purps) || '';
+      if (/단독주택/.test(p)) return 'house';
+      if (/공동주택|주상복합|아파트/.test(p)) return 'apart';
+      if (/공장|창고/.test(p)) return 'factory';
+      if (/근린생활|상가|판매시설|업무시설|숙박|위락/.test(p)) return 'commercial';
+      return 'etc';
+    }
+    function renderPurpsBar() {
+      const el = document.getElementById('purps-bar');
+      if (!el) return;
+      const counts = { all: 0, factory: 0, apart: 0, commercial: 0, house: 0, etc: 0 };
+      DATA.forEach(item => {
+        if (currentMonth && getMonthKey(item) !== currentMonth) return;
+        if (currentFilter === 'new' && !item.isNew) return;
+        if (currentFilter === 'pms' && item.type !== '허가') return;
+        if (currentFilter === 'stc' && item.type !== '착공') return;
+        if (currentFilter === 'large' && !item.isLarge) return;
+        if (currentFilter === 'small' && item.isLarge) return;
+        if (currentSigungu && item.sigungu !== currentSigungu) return;
+        counts.all++;
+        counts[purposeGroup(item)]++;
+      });
+      let html = '<span class="sigungu-bar-label">🏷️ 용도별 보기</span>';
+      PURPS_GROUPS.forEach(g => {
+        const active = g.key === 'all' ? currentPurps === '' : currentPurps === g.key;
+        html += `<button class="gu-chip ${active ? 'active' : ''}" data-purps="${g.key}">${g.label}<span class="cnt">${counts[g.key]}</span></button>`;
+      });
+      el.innerHTML = html;
+      el.querySelectorAll('.gu-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPurps = btn.dataset.purps === 'all' ? '' : btn.dataset.purps;
+          renderTable();
+        });
+      });
+    }
+
+    /* ④ 현장 동선 묶기 */
+    function saveRouteSel() {
+      try { localStorage.setItem(ROUTE_KEY, JSON.stringify(routeSel)); } catch (e) {}
+    }
+    function isPicked(item) { return routeSel.indexOf(getItemKey(item)) >= 0; }
+    function togglePick(event, key) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      const i = routeSel.indexOf(key);
+      if (i >= 0) routeSel.splice(i, 1); else routeSel.push(key);
+      saveRouteSel();
+      renderTable();
+      if (document.getElementById('route-modal').classList.contains('open')) renderRouteList();
+    }
+    function clearPicks(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      routeSel = [];
+      saveRouteSel();
+      closeRouteModal();
+      renderTable();
+    }
+    function renderRouteBar() {
+      const bar = document.getElementById('route-bar');
+      if (!bar) return;
+      const n = routeSel.length;
+      bar.classList.toggle('show', n > 0);
+      document.body.classList.toggle('has-route-bar', n > 0);
+      const cnt = document.getElementById('route-bar-count');
+      if (cnt) cnt.textContent = n;
+    }
+    function haversineKm(a, b) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const s = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.pow(Math.sin(dLng / 2), 2);
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+    function buildRoute() {
+      const picked = routeSel.map(k => DATA.find(it => getItemKey(it) === k)).filter(Boolean);
+      if (!picked.length) return [];
+      const rest = picked.slice(1);
+      const ordered = [picked[0]];
+      while (rest.length) {
+        const cur = ordered[ordered.length - 1];
+        let bestIdx = 0;
+        let bestD = Infinity;
+        for (let i = 0; i < rest.length; i++) {
+          const d = haversineKm(cur, rest[i]);
+          if (d < bestD) { bestD = d; bestIdx = i; }
+        }
+        ordered.push(rest.splice(bestIdx, 1)[0]);
+      }
+      let total = 0;
+      return ordered.map((it, i) => {
+        const d = i === 0 ? 0 : haversineKm(ordered[i - 1], it);
+        total += d;
+        return { item: it, order: i + 1, legKm: d, cumKm: total };
+      });
+    }
+    function renderRouteList() {
+      const route = buildRoute();
+      const listEl = document.getElementById('route-list');
+      const sumEl = document.getElementById('route-summary');
+      if (!listEl) return;
+      if (!route.length) {
+        listEl.innerHTML = '<div class="route-empty">담은 현장이 없습니다. 목록에서 + 동선을 눌러 담아주세요.</div>';
+        if (sumEl) sumEl.textContent = '';
+        return;
+      }
+      const total = route[route.length - 1].cumKm;
+      if (sumEl) sumEl.textContent = route.length + '곳 · 첫 선택 현장부터 가까운 순 · 직선거리 합계 약 ' + total.toFixed(1) + 'km';
+      listEl.innerHTML = route.map((r, i) => {
+        const it = r.item;
+        const conc = concreteEstimate(it);
+        const shortLoc = it.loc.replace('부산광역시 ', '');
+        const leg = i === 0 ? '출발' : '이전 현장에서 ' + r.legKm.toFixed(1) + 'km · 누적 ' + r.cumKm.toFixed(1) + 'km';
+        const dname = encodeURIComponent(it.loc);
+        const fallbackUrl = 'https://m.map.naver.com/route.naver?menu=route&ename=' + dname + '&ex=' + it.lng + '&ey=' + it.lat + '&pathType=0&showMap=true';
+        const dday = ddayInfo(it);
+        return `
+        <div class="route-row">
+          <div class="route-no">${r.order}</div>
+          <div class="route-main">
+            <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}</div>
+            <div class="route-meta">${[it.sigungu, it.type, it.date, conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ')}</div>
+            <div class="route-leg">${leg}</div>
+          </div>
+          <div class="route-actions">
+            <a href="${fallbackUrl}" onclick="event.stopPropagation(); openNaverRoute(event, '${escJs(it.loc)}', ${it.lat}, ${it.lng})" target="_blank" rel="noopener noreferrer" class="naver-btn"><span>길찾기</span></a>
+            <a href="${roadviewUrl(it)}" target="_blank" rel="noopener noreferrer" class="roadview-btn">로드뷰</a>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+    function openRoutePlanner(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      renderRouteList();
+      document.getElementById('route-modal').classList.add('open');
+    }
+    function closeRouteModal() {
+      document.getElementById('route-modal').classList.remove('open');
+    }
+    function openRouteAll(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      const route = buildRoute();
+      route.forEach((r, i) => {
+        setTimeout(() => {
+          const it = r.item;
+          const dname = encodeURIComponent(it.loc);
+          window.open('https://map.naver.com/p/directions/-/' + it.lng + ',' + it.lat + ',' + dname + '/-/car', '_blank');
+        }, i * 450);
+      });
+    }
+
+    /* 정렬 칩 */
+    document.querySelectorAll('#sort-bar .gu-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sortMode = btn.dataset.sort || 'latest';
+        document.querySelectorAll('#sort-bar .gu-chip').forEach(b => b.classList.toggle('active', b.dataset.sort === sortMode));
+        renderTable();
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeRouteModal();
     });
 
     renderTable();

@@ -396,7 +396,7 @@
 
     <!-- Main Tabs: 현장 목록 / 건설사 정보 -->
     <div class="main-tabs" id="main-tabs">
-      <button type="button" class="main-tab active" data-view="sites">🏗️ 현장 목록 <span class="main-tab-cnt">71</span></button>
+      <button type="button" class="main-tab active" data-view="sites">🏗️ 현장 목록 <span class="main-tab-cnt">79</span></button>
       <button type="button" class="main-tab" data-view="contractors">🏢 건설사 정보 <span class="main-tab-cnt">2353</span></button>
     </div>
 
@@ -404,13 +404,13 @@
 
     <!-- New Items Banner -->
     <div class="new-banner" id="new-items-banner">
-      <div>🔥 <strong>최신 신규 등록 현장 2건</strong>이 최상단에 우선 배치되었습니다.</div>
-      <div class="new-banner-chip">기장군 일광읍 용천리 등 2건 신규 반영</div>
+      <div>🔥 <strong>최신 신규 등록 현장 10건</strong>이 최상단에 우선 배치되었습니다.</div>
+      <div class="new-banner-chip">사상구 감전동 948-11 등 10건 신규 반영</div>
     </div>
 
     <!-- Mobile KPI Toggle -->
     <button class="kpi-toggle-btn" id="kpi-toggle-btn" onclick="toggleKpi()">
-      <span>📊 누적 현황 요약 (전체 71 · 허가 44 · 착공 27)</span>
+      <span>📊 누적 현황 요약 (전체 79 · 허가 47 · 착공 32)</span>
       <span id="kpi-toggle-arrow">▾</span>
     </button>
 
@@ -418,22 +418,22 @@
     <div class="kpi-grid" id="kpi-grid">
       <div class="kpi-card new">
         <div class="kpi-title">신규 등록 건수 (NEW)</div>
-        <div class="kpi-value" style="color: #ea580c;" id="kpi-new-count">2건</div>
+        <div class="kpi-value" style="color: #ea580c;" id="kpi-new-count">10건</div>
         <div class="kpi-desc">직전 점검 이후 신규 전산 등재 건</div>
       </div>
       <div class="kpi-card pms">
         <div class="kpi-title" id="kpi-pms-title">누적 건축허가</div>
-        <div class="kpi-value" id="kpi-pms-count">44건</div>
-        <div class="kpi-desc" id="kpi-pms-desc">대형 16건 · 소규모 28건</div>
+        <div class="kpi-value" id="kpi-pms-count">47건</div>
+        <div class="kpi-desc" id="kpi-pms-desc">대형 16건 · 소규모 31건</div>
       </div>
       <div class="kpi-card stc">
         <div class="kpi-title" id="kpi-stc-title">누적 착공</div>
-        <div class="kpi-value" id="kpi-stc-count">27건</div>
-        <div class="kpi-desc" id="kpi-stc-desc">대형 4건 · 소규모 23건</div>
+        <div class="kpi-value" id="kpi-stc-count">32건</div>
+        <div class="kpi-desc" id="kpi-stc-desc">대형 6건 · 소규모 26건</div>
       </div>
       <div class="kpi-card highlight">
         <div class="kpi-title">대형 프로젝트 (1,000㎡ 이상)</div>
-        <div class="kpi-value" id="kpi-large-count">20건</div>
+        <div class="kpi-value" id="kpi-large-count">22건</div>
         <div class="kpi-desc" id="kpi-large-desc">연면적 1,000㎡ 이상 주요 현장</div>
       </div>
     </div>
@@ -441,15 +441,15 @@
     <!-- Filter & Search Controls -->
     <div class="controls-card">
       <div class="filter-tabs" id="tab-group">
-        <button class="tab-btn active" data-filter="all">전체 (71건)</button>
-        <button class="tab-btn tab-new" data-filter="new" style="color: #ea580c;">🔥 신규 (2건)</button>
+        <button class="tab-btn active" data-filter="all">전체 (79건)</button>
+        <button class="tab-btn tab-new" data-filter="new" style="color: #ea580c;">🔥 신규 (10건)</button>
         <button class="tab-btn" data-filter="updated" style="color: #0f766e;">📝 업데이트 (0건)</button>
         <button class="tab-btn" data-filter="visited" style="color: #15803d;">✅ 방문 (<span id="visited-tab-count">0</span>건)</button>
         <button class="tab-btn" data-filter="unvisited">미방문 (<span id="unvisited-tab-count">0</span>건)</button>
-        <button class="tab-btn" data-filter="pms">허가 (44건)</button>
-        <button class="tab-btn" data-filter="stc">착공 (27건)</button>
-        <button class="tab-btn" data-filter="large">대형 1,000㎡+ (20건)</button>
-        <button class="tab-btn" data-filter="small">소규모 (51건)</button>
+        <button class="tab-btn" data-filter="pms">허가 (47건)</button>
+        <button class="tab-btn" data-filter="stc">착공 (32건)</button>
+        <button class="tab-btn" data-filter="large">대형 1,000㎡+ (22건)</button>
+        <button class="tab-btn" data-filter="small">소규모 (57건)</button>
       </div>
       <div class="search-group">
         <select class="select-input" id="sigungu-select">
@@ -679,6 +679,48 @@
     const DATA = [
       {
             "type": "착공",
+            "sigungu": "사상구",
+            "loc": "부산광역시 사상구 감전동 948-11",
+            "bldNm": "증축신고 (공장, 착공예정)",
+            "pmsno": "2026-건축과-증축신고-5",
+            "date": "2026-12-03",
+            "permitDate": "2026-11-24",
+            "purps": "공장",
+            "area": 491.48,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "isTransition": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.1484747978556,
+            "lng": 128.974275329647
+      },
+      {
+            "type": "착공",
+            "sigungu": "해운대구",
+            "loc": "부산광역시 해운대구 중동 267-3",
+            "bldNm": "증축허가 (수리점, 착공예정)",
+            "pmsno": "2026-건축과-증축허가-7",
+            "date": "2026-12-03",
+            "permitDate": "2026-11-13",
+            "purps": "제2종근린생활시설(수리점)",
+            "area": 399.48,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "isTransition": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.1687060230027,
+            "lng": 129.17317106876
+      },
+      {
+            "type": "착공",
             "sigungu": "기장군",
             "loc": "부산광역시 기장군 일광읍 용천리 674-55",
             "bldNm": "신축신고 (소매점, 착공예정)",
@@ -716,6 +758,129 @@
             "builder": "",
             "designer": "",
             "supervisor": ""
+      },
+      {
+            "type": "허가",
+            "sigungu": "부산진구",
+            "loc": "부산광역시 부산진구 당감동 351",
+            "bldNm": "증축허가 (동물병원)",
+            "pmsno": "2026-건축과-증축허가-19",
+            "date": "2026-12-02",
+            "purps": "제1종근린생활시설(동물병원)",
+            "area": 243.83,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.1648749198044,
+            "lng": 129.035407370203
+      },
+      {
+            "type": "허가",
+            "sigungu": "금정구",
+            "loc": "부산광역시 금정구 장전동 152-12",
+            "bldNm": "증축신고 (다가구주택)",
+            "pmsno": "2026-건축과-증축신고-24",
+            "date": "2026-12-02",
+            "purps": "단독주택(다가구주택)",
+            "area": 199.78,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.2372283238051,
+            "lng": 129.084430243189
+      },
+      {
+            "type": "착공",
+            "sigungu": "기장군",
+            "loc": "부산광역시 기장군 장안읍 명례리 912",
+            "bldNm": "증축허가 (공장, 착공예정)",
+            "pmsno": "2026-건축과-증축허가-26",
+            "date": "2026-12-01",
+            "permitDate": "2026-09-21",
+            "purps": "공장",
+            "area": 31995.1,
+            "floors": "",
+            "strct": "",
+            "isLarge": true,
+            "isNew": true,
+            "isTransition": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.3707329801681,
+            "lng": 129.25481272893
+      },
+      {
+            "type": "착공",
+            "sigungu": "동래구",
+            "loc": "부산광역시 동래구 낙민동 205-14",
+            "bldNm": "증축허가 (제2종근생 수리점, 착공예정)",
+            "pmsno": "2026-건축과-증축허가-3",
+            "date": "2026-12-01",
+            "permitDate": "2026-04-20",
+            "purps": "제2종근린생활시설(수리점)",
+            "area": 1876.7,
+            "floors": "지상 1층 1개동",
+            "strct": "일반철골구조",
+            "isLarge": true,
+            "isNew": true,
+            "isTransition": true,
+            "builder": "도우건설(주)",
+            "designer": "한주종합건축사사무소 주용수",
+            "supervisor": "한주종합건축사사무소 주용수",
+            "lat": 35.2001787631608,
+            "lng": 129.089800935493,
+            "builderTel": "070-4258-7118",
+            "builderAddr": "부산광역시",
+            "builderNote": "대표이사 구진수 · 현장대리인 정경훈 010-3579-6575"
+      },
+      {
+            "type": "허가",
+            "sigungu": "연제구",
+            "loc": "부산광역시 연제구 연산동 419-5",
+            "bldNm": "증축신고 (일반음식점)",
+            "pmsno": "2026-건축과-증축신고-6",
+            "date": "2026-12-01",
+            "purps": "제2종근린생활시설(일반음식점)",
+            "area": 985.35,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.1881615056366,
+            "lng": 129.10684028224
+      },
+      {
+            "type": "착공",
+            "sigungu": "강서구",
+            "loc": "부산광역시 강서구 대저1동 320-29",
+            "bldNm": "증축신고 (제조업소, 착공예정)",
+            "pmsno": "2026-건축과-증축신고-31",
+            "date": "2026-12-01",
+            "permitDate": "2026-11-24",
+            "purps": "제2종근린생활시설(제조업소)",
+            "area": 446.75,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "isTransition": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.221595661088,
+            "lng": 128.987389223099
       },
       {
             "type": "허가",

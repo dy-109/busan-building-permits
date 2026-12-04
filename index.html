@@ -412,6 +412,8 @@
     .f-sect-hint { font-size:11px; color:#94a3b8; }
     .f-chips { display:flex; flex-wrap:wrap; gap:6px; }
     .f-chips .gu-chip { font-size:12px; padding:6px 10px; }
+    .f-chips .sigungu-bar-label { display:none; }
+    #filter-modal .modal-footer { position:sticky; bottom:0; background:#fff; border-top:1px solid var(--border); z-index:2; }
 
     /* ③ 하단 고정 탭바 */
     .bottom-tabbar { display:none; }
@@ -488,9 +490,9 @@
     @media (max-width: 768px) {
       .qf-wrap { padding:9px 10px; margin-bottom:9px; border-radius:12px; }
       .qf-gu-select { display:none; }
-      .qf-chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .qf-chips { flex-wrap:nowrap; overflow-x:auto; gap:4px; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
       .qf-chips::-webkit-scrollbar { display:none; }
-      .qf-chip { flex-shrink:0; padding:7px 10px; font-size:12px; }
+      .qf-chip { flex-shrink:0; padding:6px 9px; font-size:11.5px; }
       .qf-chip .cnt { display:none; }
       .qf-chip .only-desktop-inline { display:none; }
       .qf-chip.gear { margin-left:0; }
@@ -511,6 +513,7 @@
       #filter-modal .modal-body { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
       .map-view-wrap { height:340px; }
       .map-legend { padding:6px 8px; font-size:10px; }
+      body.has-route-bar .map-sheet { bottom:56px; }
       .modal-footer { flex-wrap:wrap; }
       .modal-footer .naver-btn, .modal-footer .roadview-btn, .modal-footer .tab-btn, .modal-footer .sheet-btn { flex:1 1 auto; justify-content:center; text-align:center; }
       .detail-grid { grid-template-columns:92px 1fr; }

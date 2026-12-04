@@ -675,6 +675,8 @@
             <div class="route-summary" id="route-summary"></div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tab-btn" id="btn-my-loc-route" onclick="requestMyLocationForRoute(false)">📍 내 위치 기준</button>
+            <button type="button" class="tab-btn" onclick="pickNearestUnvisited(5)">가까운 미방문 5곳</button>
             <button type="button" class="tab-btn" onclick="clearPicks(event)">선택 비우기</button>
             <button type="button" class="tab-btn active only-desktop" onclick="openRouteAll(event)">순서대로 길찾기 열기</button>
           </div>
@@ -3448,7 +3450,10 @@
         sizeMapView();
         updateOverviewMarkers();
       }
-      if (v === 'route') renderRouteList();
+      if (v === 'route') {
+        renderRouteList();
+        if (!myPos) requestMyLocationForRoute(true);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3855,11 +3860,79 @@
       const s = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.pow(Math.sin(dLng / 2), 2);
       return 2 * R * Math.asin(Math.sqrt(s));
     }
+    let myPos = null;
+    let myPosStatus = '';
+    function requestMyLocationForRoute(silent) {
+      if (!navigator.geolocation) {
+        if (!silent) alert('이 브라우저에서는 위치 정보를 지원하지 않습니다.');
+        return;
+      }
+      const btn = document.getElementById('btn-my-loc-route');
+      if (btn) btn.textContent = '📍 위치 확인중…';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          myPosStatus = 'ok';
+          if (btn) { btn.textContent = '📍 내 위치 적용됨'; btn.classList.add('active'); }
+          renderRouteList();
+        },
+        err => {
+          myPosStatus = 'err';
+          if (btn) { btn.textContent = '📍 내 위치 기준'; btn.classList.remove('active'); }
+          if (!silent) alert('위치 권한이 필요합니다. 브라우저 설정에서 위치 접근을 허용해주세요.');
+          renderRouteList();
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 120000 }
+      );
+    }
+    function pickNearestUnvisited(limit) {
+      const doPick = () => {
+        if (!myPos) return;
+        const candidates = DATA.filter(it => {
+          if (!it.lat || !it.lng) return false;
+          const st = getStage(it);
+          return st === '미방문';
+        }).map(it => ({ it, d: haversineKm(myPos, it) }))
+          .sort((a, b) => a.d - b.d)
+          .slice(0, limit || 5);
+        candidates.forEach(c => {
+          const k = getItemKey(c.it);
+          if (!routeSel.includes(k)) routeSel.push(k);
+        });
+        saveRouteSel();
+        renderRouteBar();
+        renderTable();
+        renderRouteList();
+      };
+      if (myPos) { doPick(); return; }
+      if (!navigator.geolocation) { alert('위치 정보를 지원하지 않는 브라우저입니다.'); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          myPosStatus = 'ok';
+          const btn = document.getElementById('btn-my-loc-route');
+          if (btn) { btn.textContent = '📍 내 위치 적용됨'; btn.classList.add('active'); }
+          doPick();
+        },
+        () => alert('내 위치 확인이 필요합니다. 브라우저 위치 권한을 허용해주세요.'),
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 120000 }
+      );
+    }
     function buildRoute() {
       const picked = routeSel.map(k => DATA.find(it => getItemKey(it) === k)).filter(Boolean);
       if (!picked.length) return [];
-      const rest = picked.slice(1);
-      const ordered = [picked[0]];
+      const rest = picked.slice();
+      const ordered = [];
+      if (myPos) {
+        let bestIdx = 0, bestD = Infinity;
+        for (let i = 0; i < rest.length; i++) {
+          const d = haversineKm(myPos, rest[i]);
+          if (d < bestD) { bestD = d; bestIdx = i; }
+        }
+        ordered.push(rest.splice(bestIdx, 1)[0]);
+      } else {
+        ordered.push(rest.shift());
+      }
       while (rest.length) {
         const cur = ordered[ordered.length - 1];
         let bestIdx = 0;
@@ -3872,9 +3945,10 @@
       }
       let total = 0;
       return ordered.map((it, i) => {
-        const d = i === 0 ? 0 : haversineKm(ordered[i - 1], it);
+        const d = i === 0 ? (myPos ? haversineKm(myPos, it) : 0) : haversineKm(ordered[i - 1], it);
         total += d;
-        return { item: it, order: i + 1, legKm: d, cumKm: total };
+        const fromMeKm = myPos ? haversineKm(myPos, it) : null;
+        return { item: it, order: i + 1, legKm: d, cumKm: total, fromMeKm };
       });
     }
     function renderRouteList() {
@@ -3883,17 +3957,23 @@
       const sumEl = document.getElementById('route-summary');
       if (!listEl) return;
       if (!route.length) {
-        listEl.innerHTML = '<div class="route-empty">담은 현장이 없습니다. 목록에서 + 동선을 눌러 담아주세요.</div>';
-        if (sumEl) sumEl.textContent = '';
+        listEl.innerHTML = '<div class="route-empty">담은 현장이 없습니다. 목록에서 <b>+ 동선</b>을 누르거나 위 <b>가까운 미방문 5곳</b>을 눌러보세요.</div>';
+        if (sumEl) sumEl.textContent = myPos ? '내 위치 확인됨 · 현장을 담으면 가까운 순으로 정렬됩니다' : '';
         return;
       }
       const total = route[route.length - 1].cumKm;
-      if (sumEl) sumEl.textContent = route.length + '곳 · 첫 선택 현장부터 가까운 순 · 직선거리 합계 약 ' + total.toFixed(1) + 'km';
+      const modeText = myPos ? '내 위치 기준 가까운 순' : '첫 선택 현장부터 가까운 순';
+      if (sumEl) sumEl.textContent = route.length + '곳 · ' + modeText + ' · 직선거리 합계 약 ' + total.toFixed(1) + 'km';
       listEl.innerHTML = route.map((r, i) => {
         const it = r.item;
         const conc = concreteEstimate(it);
         const shortLoc = it.loc.replace('부산광역시 ', '');
-        const leg = i === 0 ? '출발' : '이전 현장에서 ' + r.legKm.toFixed(1) + 'km · 누적 ' + r.cumKm.toFixed(1) + 'km';
+        let leg = '';
+        if (i === 0) {
+          leg = r.fromMeKm !== null ? ('내 위치에서 ' + r.fromMeKm.toFixed(1) + 'km · 첫 출발지') : '출발';
+        } else {
+          leg = '이전 현장에서 ' + r.legKm.toFixed(1) + 'km · 누적 ' + r.cumKm.toFixed(1) + 'km' + (r.fromMeKm !== null ? ' (내 위치에서 ' + r.fromMeKm.toFixed(1) + 'km)' : '');
+        }
         const dname = encodeURIComponent(it.loc);
         const fallbackUrl = 'https://m.map.naver.com/route.naver?menu=route&ename=' + dname + '&ex=' + it.lng + '&ey=' + it.lat + '&pathType=0&showMap=true';
         const dday = ddayInfo(it);

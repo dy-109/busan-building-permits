@@ -399,6 +399,7 @@
     .qf-badge { display:inline-flex; align-items:center; justify-content:center; min-width:17px; height:17px; padding:0 5px; border-radius:999px; background:#fff; color:#1d4ed8; font-size:10.5px; font-weight:800; }
     .qf-chip.gear.has .qf-badge { background:#fff; color:#1d4ed8; }
     .desktop-filters { margin-top:10px; }
+    .qf-wrap.compact .desktop-filters { display:none; }
     .desktop-filters .sigungu-bar { margin-bottom:8px; background:#f8fafc; box-shadow:none; }
     .desktop-filters .sigungu-bar:last-child { margin-bottom:0; }
 
@@ -3364,12 +3365,13 @@
     function sizeMapView() {
       const wrap = document.querySelector('.map-view-wrap');
       if (!wrap) return;
+      const top = Math.max(0, wrap.getBoundingClientRect().top);
       if (window.innerWidth <= 768) {
-        const top = Math.max(0, wrap.getBoundingClientRect().top);
         const h = window.innerHeight - top - 78;
         wrap.style.height = Math.max(300, Math.min(h, window.innerHeight - 120)) + 'px';
       } else {
-        wrap.style.height = 'min(72vh, 660px)';
+        const h = window.innerHeight - top - 18;
+        wrap.style.height = Math.max(420, Math.min(h, 820)) + 'px';
       }
       if (ovMap) { try { ovMap.invalidateSize(); } catch (e) {} }
     }
@@ -3389,7 +3391,10 @@
         if (el) el.classList.toggle('active', k === v);
       });
       const sf = document.getElementById('shared-filter');
-      if (sf) sf.style.display = (v === 'sites' || v === 'map') ? '' : 'none';
+      if (sf) {
+        sf.style.display = (v === 'sites' || v === 'map') ? '' : 'none';
+        sf.classList.toggle('compact', v === 'map');
+      }
       if (v === 'contractors' && !cInitialized) initContractors();
       if (v === 'map') {
         initOverviewMap();

@@ -3890,8 +3890,7 @@
         if (!myPos) return;
         const candidates = DATA.filter(it => {
           if (!it.lat || !it.lng) return false;
-          const st = getStage(it);
-          return st === '미방문';
+          return getStageKey(it) === 'none';
         }).map(it => ({ it, d: haversineKm(myPos, it) }))
           .sort((a, b) => a.d - b.d)
           .slice(0, limit || 5);
@@ -3958,7 +3957,7 @@
       if (!listEl) return;
       if (!route.length) {
         if (myPos) {
-          const near = DATA.filter(it => it.lat && it.lng && getStage(it) === '미방문')
+          const near = DATA.filter(it => it.lat && it.lng && getStageKey(it) === 'none')
             .map(it => ({ it, d: haversineKm(myPos, it) }))
             .sort((a, b) => a.d - b.d)
             .slice(0, 15);

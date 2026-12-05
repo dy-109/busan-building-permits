@@ -3426,10 +3426,17 @@
       if (!el) return;
       ovMap = L.map(el, { zoomControl: true, scrollWheelZoom: true, fadeAnimation: false })
         .setView([35.18, 129.07], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
+      const ovGoogleMap = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ko&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 20,
+        attribution: '&copy; Google Maps'
       }).addTo(ovMap);
+      const ovGoogleHybrid = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=ko&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 20,
+        attribution: '&copy; Google Maps'
+      });
+      L.control.layers({ '구글 지도': ovGoogleMap, '구글 위성': ovGoogleHybrid }, null, { position: 'topright' }).addTo(ovMap);
       ovLayer = L.layerGroup().addTo(ovMap);
       setTimeout(() => { if (ovMap) ovMap.invalidateSize(); }, 150);
     }
@@ -3575,12 +3582,21 @@
       if (!el || !window.L) return;
       modalMap = L.map(el, { zoomControl: true, trackResize: true, fadeAnimation: false })
         .setView([item.lat, item.lng], 16, { animate: false });
-      const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
+      const tileLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ko&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 20,
         updateWhenIdle: false,
         keepBuffer: 4,
-        attribution: '&copy; OpenStreetMap'
+        attribution: '&copy; Google Maps'
       }).addTo(modalMap);
+      const modalHybrid = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=ko&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 20,
+        updateWhenIdle: false,
+        keepBuffer: 4,
+        attribution: '&copy; Google Maps'
+      });
+      L.control.layers({ '구글 지도': tileLayer, '구글 위성': modalHybrid }, null, { position: 'topright' }).addTo(modalMap);
       // 한 번 실패한 타일은 1회 재요청 (실패한 칸이 회색으로 남지 않도록)
       tileLayer.on('tileerror', (ev) => {
         const t = ev.tile;

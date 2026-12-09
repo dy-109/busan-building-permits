@@ -535,13 +535,13 @@
         <p class="header-sub" style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">세움터 실시간 연동 · 신규 등록 최상단 우선 정렬 · 네이버 지도 길찾기 연동</p>
       </div>
       <div class="last-updated">
-        기준: 2026.11.01 ~ 12.08 (매일 아침 08:30 갱신)
+        기준: 2026.11.01 ~ 12.09 (매일 아침 08:30 갱신)
       </div>
     </header>
 
     <!-- Main Tabs: 현장 / 지도 / 동선 / 건설사 -->
     <div class="main-tabs" id="main-tabs">
-      <button type="button" class="main-tab active" data-view="sites">📋 현장 <span class="main-tab-cnt">107</span></button>
+      <button type="button" class="main-tab active" data-view="sites">📋 현장 <span class="main-tab-cnt">113</span></button>
       <button type="button" class="main-tab" data-view="map">🗺️ 지도</button>
       <button type="button" class="main-tab" data-view="route">🧭 동선</button>
       <button type="button" class="main-tab" data-view="contractors">🏢 건설사 <span class="main-tab-cnt">2353</span></button>
@@ -572,9 +572,9 @@
         </select>
       </div>
       <div class="qf-chips" id="quick-chips">
-        <button type="button" class="qf-chip active" data-quick="all">전체 <span class="cnt" id="q-all">107</span></button>
-        <button type="button" class="qf-chip" data-quick="new">🔥 신규 <span class="cnt" id="q-new">14</span></button>
-        <button type="button" class="qf-chip" data-quick="stc">🏗️ 착공 <span class="cnt" id="q-stc">37</span></button>
+        <button type="button" class="qf-chip active" data-quick="all">전체 <span class="cnt" id="q-all">113</span></button>
+        <button type="button" class="qf-chip" data-quick="new">🔥 신규 <span class="cnt" id="q-new">7</span></button>
+        <button type="button" class="qf-chip" data-quick="stc">🏗️ 착공 <span class="cnt" id="q-stc">41</span></button>
         <button type="button" class="qf-chip" data-quick="large">🏢 큰현장<span class="only-desktop-inline">(1,000㎡↑)</span> <span class="cnt" id="q-large">22</span></button>
         <button type="button" class="qf-chip gear" id="filter-chip" onclick="openFilterModal()">⚙️ <span id="filter-chip-label">상세필터</span></button>
       </div>
@@ -590,13 +590,13 @@
 
     <!-- New Items Banner -->
     <div class="new-banner" id="new-items-banner">
-      <div>🔥 <strong>최신 신규 등록 현장 14건</strong>이 최상단에 우선 배치되었습니다.</div>
-      <div class="new-banner-chip">연제구 연산동 418-24 등 14건 신규 반영</div>
+      <div>🔥 <strong>최신 신규 등록 현장 7건</strong>이 최상단에 우선 배치되었습니다.</div>
+      <div class="new-banner-chip">북구 만덕동 68-6 등 7건 신규 반영</div>
     </div>
 
     <!-- Mobile KPI Toggle -->
     <button class="kpi-toggle-btn" id="kpi-toggle-btn" onclick="toggleKpi()">
-      <span>📊 누적 현황 요약 (전체 107 · 허가 70 · 착공 37)</span>
+      <span>📊 누적 현황 요약 (전체 113 · 허가 72 · 착공 41)</span>
       <span id="kpi-toggle-arrow">▾</span>
     </button>
 
@@ -604,18 +604,18 @@
     <div class="kpi-grid" id="kpi-grid">
       <div class="kpi-card new">
         <div class="kpi-title">신규 등록 건수 (NEW)</div>
-        <div class="kpi-value" style="color: #ea580c;" id="kpi-new-count">14건</div>
+        <div class="kpi-value" style="color: #ea580c;" id="kpi-new-count">7건</div>
         <div class="kpi-desc">직전 점검 이후 신규 전산 등재 건</div>
       </div>
       <div class="kpi-card pms">
         <div class="kpi-title" id="kpi-pms-title">누적 건축허가</div>
-        <div class="kpi-value" id="kpi-pms-count">70건</div>
-        <div class="kpi-desc" id="kpi-pms-desc">대형 16건 · 소규모 54건</div>
+        <div class="kpi-value" id="kpi-pms-count">72건</div>
+        <div class="kpi-desc" id="kpi-pms-desc">대형 16건 · 소규모 56건</div>
       </div>
       <div class="kpi-card stc">
         <div class="kpi-title" id="kpi-stc-title">누적 착공</div>
-        <div class="kpi-value" id="kpi-stc-count">37건</div>
-        <div class="kpi-desc" id="kpi-stc-desc">대형 6건 · 소규모 31건</div>
+        <div class="kpi-value" id="kpi-stc-count">41건</div>
+        <div class="kpi-desc" id="kpi-stc-desc">대형 6건 · 소규모 35건</div>
       </div>
       <div class="kpi-card highlight">
         <div class="kpi-title">대형 프로젝트 (1,000㎡ 이상)</div>
@@ -899,6 +899,173 @@
   <script>
     const DATA = [
       {
+            "type": "착공",
+            "sigungu": "북구",
+            "loc": "부산광역시 북구 만덕동 68-6",
+            "gubun": "신축신고",
+            "pmsno": "2026-건축과-신축신고-3",
+            "date": "2026-12-11",
+            "permitDate": "2026-09-08",
+            "land": 0.0,
+            "arch": 0.0,
+            "gfa": 0.0,
+            "use": "제2종근린생활시설",
+            "builder": "미공시",
+            "designer": "",
+            "supervisor": "",
+            "floors": "",
+            "strct": "",
+            "note": "제2종근생(일반음식점) 신축 (12-09 착공 전환)",
+            "isNew": true,
+            "isUpdated": false,
+            "isTransition": true,
+            "lat": 35.2129547527312,
+            "lng": 129.046367228431
+      },
+      {
+            "type": "허가",
+            "sigungu": "강서구",
+            "loc": "부산광역시 강서구 지사동 130-1",
+            "gubun": "증축신고",
+            "pmsno": "2026-건축과-증축신고-32",
+            "date": "2026-12-08",
+            "permitDate": "2026-12-08",
+            "land": 9953.0,
+            "arch": 1517.33,
+            "gfa": 2493.14,
+            "use": "제2종근린생활시설",
+            "builder": "미공시",
+            "designer": "",
+            "supervisor": "",
+            "floors": "",
+            "strct": "",
+            "note": "허왕후길 87 일대 제2종근생(제조업소·사무소·독서실) 증축",
+            "isNew": true,
+            "isUpdated": false,
+            "isTransition": false,
+            "lat": 35.1409094002158,
+            "lng": 128.838767465333
+      },
+      {
+            "type": "착공",
+            "sigungu": "동구",
+            "loc": "부산광역시 동구 좌천동 692-17",
+            "gubun": "증축신고",
+            "pmsno": "2026-건축과-증축신고-5",
+            "date": "2026-12-08",
+            "permitDate": "2026-12-08",
+            "land": 176.2,
+            "arch": 74.11,
+            "gfa": 114.77,
+            "use": "제1종근린생활시설",
+            "builder": "미공시",
+            "designer": "",
+            "supervisor": "",
+            "floors": "",
+            "strct": "",
+            "note": "진성로28번길 15 · 제1종근생 증축 (12-08 실착공)",
+            "isNew": true,
+            "isUpdated": false,
+            "isTransition": true,
+            "lat": 35.1306782,
+            "lng": 129.0476552
+      },
+      {
+            "type": "허가",
+            "sigungu": "사하구",
+            "loc": "부산광역시 사하구 다대동 1508-6",
+            "gubun": "증축신고",
+            "pmsno": "2026-건축과-증축신고-11",
+            "date": "2026-12-08",
+            "permitDate": "2026-12-08",
+            "land": 3745.0,
+            "arch": 2522.99,
+            "gfa": 4811.8,
+            "use": "공장",
+            "builder": "미공시",
+            "designer": "",
+            "supervisor": "",
+            "floors": "",
+            "strct": "",
+            "note": "서부산스마트밸리 다산로 135 ((주)효성씨앤티·(주)동이에코스 부지) 공장 증축",
+            "isNew": true,
+            "isUpdated": false,
+            "isTransition": false,
+            "lat": 35.0648583,
+            "lng": 128.9568383
+      },
+      {
+            "type": "허가",
+            "sigungu": "서구",
+            "loc": "부산광역시 서구 서대신동3가 20-42",
+            "gubun": "증축허가",
+            "pmsno": "2026-건축과-증축허가-7",
+            "date": "2026-12-08",
+            "permitDate": "2026-12-08",
+            "land": 254.0,
+            "arch": 89.26,
+            "gfa": 252.29,
+            "use": "단독주택",
+            "builder": "미공시",
+            "designer": "",
+            "supervisor": "",
+            "floors": "",
+            "strct": "",
+            "note": "단독주택 증축허가",
+            "isNew": true,
+            "isUpdated": false,
+            "isTransition": false,
+            "lat": 35.1207057151515,
+            "lng": 129.012340557803
+      },
+      {
+            "type": "착공",
+            "sigungu": "연제구",
+            "loc": "부산광역시 연제구 연산동 419-5",
+            "bldNm": "증축신고 (일반음식점)",
+            "pmsno": "2026-건축과-증축신고-6",
+            "date": "2026-12-03",
+            "purps": "제2종근린생활시설(일반음식점)",
+            "area": 985.35,
+            "floors": "",
+            "strct": "",
+            "isLarge": false,
+            "isNew": true,
+            "builder": "",
+            "designer": "",
+            "supervisor": "",
+            "lat": 35.1881615056366,
+            "lng": 129.10684028224,
+            "isUpdated": false,
+            "permitDate": "2026-12-01",
+            "isTransition": true,
+            "note": "(12-09 착공 전환 · 기존 청담한정식/갈비만 부지)"
+      },
+      {
+            "type": "착공",
+            "sigungu": "금정구",
+            "loc": "부산광역시 금정구 금사동 118-7",
+            "gubun": "신축허가",
+            "pmsno": "2026-건축과-신축허가-9",
+            "date": "2026-11-01",
+            "permitDate": "2026-03-18",
+            "land": 0.0,
+            "arch": 0.0,
+            "gfa": 0.0,
+            "use": "공장",
+            "builder": "미공시",
+            "designer": "",
+            "supervisor": "",
+            "floors": "",
+            "strct": "",
+            "note": "반송로 476-10 공장 신축 (12-09 착공 전환 · 안전점검 수행기관 지정 공고 진행 건)",
+            "isNew": true,
+            "isUpdated": false,
+            "isTransition": true,
+            "lat": 35.2154914730925,
+            "lng": 129.11571591662
+      },
+      {
             "type": "허가",
             "sigungu": "연제구",
             "loc": "부산광역시 연제구 연산동 418-24",
@@ -916,7 +1083,7 @@
             "floors": "",
             "strct": "",
             "note": "관광호텔 증축허가 (기존 오모텔 · 과정로 165-2)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1862179580043,
@@ -940,7 +1107,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -964,7 +1131,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -988,7 +1155,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1012,7 +1179,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1036,7 +1203,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1060,7 +1227,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1084,7 +1251,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1108,7 +1275,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1132,7 +1299,7 @@
             "floors": "",
             "strct": "",
             "note": "기타공장 신축신고 (삼락동 97-6 동시 10건 중 1건)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1156,7 +1323,7 @@
             "floors": "",
             "strct": "",
             "note": "공장 신축허가 (낙동대로1460번길 50 일대, 동일 필지 신축 10건 동시 접수)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.1890583,
@@ -1180,7 +1347,7 @@
             "floors": "",
             "strct": "",
             "note": "제1종근린생활시설(소매점) 신축 (장림번영로 8-3)",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.0818915704617,
@@ -1204,7 +1371,7 @@
             "floors": "",
             "strct": "",
             "note": "서부산스마트밸리 아진일렉트론3공장(051-263-1676) 부지 증축",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.0731112,
@@ -1228,7 +1395,7 @@
             "floors": "",
             "strct": "",
             "note": "제1종근린생활시설(소매점) 신축",
-            "isNew": true,
+            "isNew": false,
             "isUpdated": false,
             "isTransition": false,
             "lat": 35.2381528246596,
@@ -1758,26 +1925,6 @@
             "builder": "",
             "designer": "",
             "supervisor": "",
-            "isUpdated": false
-      },
-      {
-            "type": "허가",
-            "sigungu": "연제구",
-            "loc": "부산광역시 연제구 연산동 419-5",
-            "bldNm": "증축신고 (일반음식점)",
-            "pmsno": "2026-건축과-증축신고-6",
-            "date": "2026-12-01",
-            "purps": "제2종근린생활시설(일반음식점)",
-            "area": 985.35,
-            "floors": "",
-            "strct": "",
-            "isLarge": false,
-            "isNew": false,
-            "builder": "",
-            "designer": "",
-            "supervisor": "",
-            "lat": 35.1881615056366,
-            "lng": 129.10684028224,
             "isUpdated": false
       },
       {

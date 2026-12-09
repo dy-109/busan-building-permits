@@ -685,6 +685,18 @@
             <button type="button" class="tab-btn active only-desktop" onclick="openRouteAll(event)">순서대로 길찾기 열기</button>
           </div>
         </div>
+        <div class="route-filters" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <div class="filter-tabs" id="route-type-tabs" style="margin:0;">
+            <button type="button" class="tab-btn active" onclick="setRouteFilter('type','all',this)">전체</button>
+            <button type="button" class="tab-btn" onclick="setRouteFilter('type','허가',this)">허가</button>
+            <button type="button" class="tab-btn" onclick="setRouteFilter('type','착공',this)">착공</button>
+          </div>
+          <div class="filter-tabs" id="route-gubun-tabs" style="margin:0;">
+            <button type="button" class="tab-btn active" onclick="setRouteFilter('gubun','all',this)">전체</button>
+            <button type="button" class="tab-btn" onclick="setRouteFilter('gubun','신축',this)">신축</button>
+            <button type="button" class="tab-btn" onclick="setRouteFilter('gubun','증축',this)">증축</button>
+          </div>
+        </div>
         <div id="route-list" class="route-list"></div>
       </div>
     </div><!-- /view-route -->
@@ -7355,6 +7367,26 @@
 
     /* ===================== 확장 기능 ===================== */
     let routeSel = [];
+    let routeTypeFilter = 'all';
+    let routeGubunFilter = 'all';
+    function getWorkKind(it) {
+      const s = (it.gubun || '') + ' ' + (it.pmsno || '');
+      return s.includes('증축') ? '증축' : '신축';
+    }
+    function matchRouteFilter(it) {
+      if (routeTypeFilter !== 'all' && it.type !== routeTypeFilter) return false;
+      if (routeGubunFilter !== 'all' && getWorkKind(it) !== routeGubunFilter) return false;
+      return true;
+    }
+    function setRouteFilter(kind, val, btn) {
+      if (kind === 'type') routeTypeFilter = val;
+      else routeGubunFilter = val;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderRouteList();
+    }
     try {
       const rawSel = JSON.parse(localStorage.getItem(ROUTE_KEY) || '[]');
       if (Array.isArray(rawSel)) routeSel = rawSel.filter(k => typeof k === 'string');
@@ -7510,6 +7542,7 @@
         if (!myPos) return;
         const candidates = DATA.filter(it => {
           if (!it.lat || !it.lng) return false;
+          if (!matchRouteFilter(it)) return false;
           return getStageKey(it) === 'none';
         }).map(it => ({ it, d: haversineKm(myPos, it) }))
           .sort((a, b) => a.d - b.d)
@@ -7571,17 +7604,22 @@
       });
     }
     function renderRouteList() {
-      const route = buildRoute();
+      const route = buildRoute().filter(r => matchRouteFilter(r.item));
       const listEl = document.getElementById('route-list');
       const sumEl = document.getElementById('route-summary');
       if (!listEl) return;
-      if (!route.length) {
+      const filterLabel = [routeTypeFilter !== 'all' ? routeTypeFilter : '', routeGubunFilter !== 'all' ? routeGubunFilter : ''].filter(Boolean).join('·');
+      if (!routeSel.length) {
         if (myPos) {
-          const near = DATA.filter(it => it.lat && it.lng && getStageKey(it) === 'none')
+          const near = DATA.filter(it => it.lat && it.lng && getStageKey(it) === 'none' && matchRouteFilter(it))
             .map(it => ({ it, d: haversineKm(myPos, it) }))
             .sort((a, b) => a.d - b.d)
             .slice(0, 15);
-          if (sumEl) sumEl.textContent = '내 위치 기준 가까운 미방문 현장 ' + near.length + '곳 (거리순)';
+          if (sumEl) sumEl.textContent = '내 위치 기준 가까운 미방문 ' + (filterLabel ? filterLabel + ' ' : '') + near.length + '곳 (거리순)';
+          if (!near.length) {
+            listEl.innerHTML = '<div class="route-empty">해당 조건(' + (filterLabel || '전체') + ')의 미방문 현장이 없습니다.</div>';
+            return;
+          }
           listEl.innerHTML = near.map((x, i) => {
             const it = x.it;
             const conc = concreteEstimate(it);
@@ -7590,12 +7628,13 @@
             const fallbackUrl = 'https://m.map.naver.com/route.naver?menu=route&ename=' + dname + '&ex=' + it.lng + '&ey=' + it.lat + '&pathType=0&showMap=true';
             const dday = ddayInfo(it);
             const key = getItemKey(it);
+            const wk = getWorkKind(it);
             return `
             <div class="route-row" onclick="openDetailByKey('${escJs(key)}')" style="cursor:pointer;">
               <div class="route-no">${i + 1}</div>
               <div class="route-main">
                 <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}</div>
-                <div class="route-meta">${[it.sigungu, it.type, it.date, conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ')}</div>
+                <div class="route-meta">${[it.sigungu, it.type + '(' + wk + ')', it.date, conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ')}</div>
                 <div class="route-leg">내 위치에서 <b>${x.d.toFixed(1)}km</b> · ${it.builder && it.builder !== '미공시' ? it.builder : '시공사 미공시'}</div>
               </div>
               <div class="route-actions">
@@ -7609,6 +7648,11 @@
         }
         listEl.innerHTML = '<div class="route-empty">내 위치를 확인 중이거나 위치 권한이 필요합니다. 위 <b>📍 내 위치 기준</b>을 눌러주세요.</div>';
         if (sumEl) sumEl.textContent = '';
+        return;
+      }
+      if (!route.length) {
+        if (sumEl) sumEl.textContent = '선택한 현장 중 ' + (filterLabel || '전체') + ' 조건에 맞는 현장이 없습니다.';
+        listEl.innerHTML = '<div class="route-empty">선택한 현장 중 해당 조건(' + (filterLabel || '전체') + ')의 현장이 없습니다.</div>';
         return;
       }
       const total = route[route.length - 1].cumKm;

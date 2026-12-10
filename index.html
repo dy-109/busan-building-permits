@@ -860,17 +860,6 @@
           </div>
           <div id="modal-visit-history" class="visit-history"></div>
         </div>
-        <div class="photo-box" style="margin-top:12px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:13px; font-weight:700; color:#1e293b;">📷 현장 사진 (<span id="modal-photo-count">0</span>장)</span>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <input type="file" id="modal-photo-input" accept="image/*" multiple style="display:none" onchange="handleModalPhotos(this.files)">
-              <button type="button" class="visit-add-btn" onclick="document.getElementById('modal-photo-input').click()">+ 사진 추가</button>
-            </div>
-          </div>
-          <div id="modal-photo-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px;"></div>
-          <div id="modal-photo-empty" style="font-size:12px; color:#94a3b8;">현장 입구·건축허가표지판 사진을 찍거나 올려두면 이 기기에 자동 보관됩니다.</div>
-        </div>
         <div class="memo-box">
           <div class="memo-header">
             <span class="memo-label">📝 현장 메모</span>
@@ -7251,122 +7240,6 @@
       return `<span class="badge" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe" title="${logs.join(' / ')}">🧭 ${logs.length}회·${last}</span>`;
     }
 
-    // 현장 사진 저장 (IndexedDB, 자동 압축)
-    const PHOTO_DB_NAME = 'busan_permits_photos_v1';
-    const PHOTO_STORE = 'photos';
-    function openPhotoDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(PHOTO_DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(PHOTO_STORE)) db.createObjectStore(PHOTO_STORE);
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-    async function getPhotosByKey(key) {
-      try {
-        const db = await openPhotoDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction(PHOTO_STORE, 'readonly');
-          const req = tx.objectStore(PHOTO_STORE).get(key);
-          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
-          req.onerror = () => resolve([]);
-        });
-      } catch(e) { return []; }
-    }
-    async function savePhotosByKey(key, arr) {
-      const db = await openPhotoDB();
-      return await new Promise((resolve, reject) => {
-        const tx = db.transaction(PHOTO_STORE, 'readwrite');
-        tx.objectStore(PHOTO_STORE).put(arr, key);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-    function compressImageFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxW = 960;
-            let w = img.width, h = img.height;
-            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-            const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-    async function renderModalPhotos(key) {
-      const grid = document.getElementById('modal-photo-grid');
-      const empty = document.getElementById('modal-photo-empty');
-      const cntEl = document.getElementById('modal-photo-count');
-      if (!grid) return;
-      const list = await getPhotosByKey(key);
-      if (cntEl) cntEl.textContent = String(list.length);
-      if (!list.length) {
-        grid.innerHTML = '';
-        if (empty) empty.style.display = 'block';
-        return;
-      }
-      if (empty) empty.style.display = 'none';
-      grid.innerHTML = list.map((p, idx) => `
-        <div style="position:relative; aspect-ratio:1/1; border-radius:8px; overflow:hidden; border:1px solid #cbd5e1; background:#fff;">
-          <img src="${p.data}" onclick="openPhotoViewer('${escJs(key)}', ${idx})" style="width:100%; height:100%; object-fit:cover; cursor:pointer; display:block;">
-          <button type="button" onclick="deleteModalPhoto(event,'${escJs(key)}',${idx})" style="position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; border:none; background:rgba(15,23,42,0.72); color:#fff; font-size:12px; line-height:1; cursor:pointer;">×</button>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:2px 4px; background:rgba(15,23,42,0.58); color:#fff; font-size:9.5px; text-align:center;">${p.at || ''}</div>
-        </div>
-      `).join('');
-    }
-    async function handleModalPhotos(files) {
-      const key = window.__CURRENT_PHOTO_KEY__;
-      if (!files || !files.length || !key) return;
-      const list = await getPhotosByKey(key);
-      const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      const stamp = `${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      for (const f of Array.from(files)) {
-        try {
-          const data = await compressImageFile(f);
-          list.push({ data, at: stamp });
-        } catch(e) {}
-      }
-      await savePhotosByKey(key, list);
-      const inp = document.getElementById('modal-photo-input');
-      if (inp) inp.value = '';
-      renderModalPhotos(key);
-    }
-    async function deleteModalPhoto(e, key, idx) {
-      e.stopPropagation();
-      const list = await getPhotosByKey(key);
-      list.splice(idx, 1);
-      await savePhotosByKey(key, list);
-      renderModalPhotos(key);
-    }
-    async function openPhotoViewer(key, idx) {
-      const list = await getPhotosByKey(key);
-      const p = list[idx];
-      if (!p) return;
-      let ov = document.getElementById('photo-lightbox');
-      if (!ov) {
-        ov = document.createElement('div');
-        ov.id = 'photo-lightbox';
-        ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;';
-        ov.onclick = () => ov.remove();
-        document.body.appendChild(ov);
-      }
-      ov.innerHTML = `<img src="${p.data}" style="max-width:100%;max-height:85vh;border-radius:10px;object-fit:contain;"><div style="color:#e2e8f0;font-size:12px;margin-top:10px;">${p.at || ''} · 화면을 누르면 닫힙니다</div>`;
-    }
-
     function openNaverRoute(e, loc, lat, lng) {
       e.preventDefault();
       recordNavHit(loc);
@@ -7832,8 +7705,6 @@
       const fallbackUrl = "https://m.map.naver.com/route.naver?menu=route&ename=" + dname + "&ex=" + item.lng + "&ey=" + item.lat + "&pathType=0&showMap=true";
       const placeFallbackUrl = "https://m.map.naver.com/search2/search.naver?query=" + dname;
       const mapWrap = document.getElementById('modal-map-wrap');
-      window.__CURRENT_PHOTO_KEY__ = getItemKey(item);
-      renderModalPhotos(window.__CURRENT_PHOTO_KEY__);
       if (item.lat && item.lng) {
         mapWrap.style.display = 'block';
         document.getElementById('modal-map-coords').textContent = `📍 ${item.loc.replace('부산광역시 ', '')}`;

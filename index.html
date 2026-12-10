@@ -661,7 +661,6 @@
             <th>주소 (클릭 시 상세 정보)</th>
             <th>허가·착공일</th>
             <th>착공예정일</th>
-            <th>예상 레미콘</th>
             <th>동선·로드뷰</th>
           </tr>
         </thead>
@@ -7158,11 +7157,10 @@
     function mobileCardHtml(item, idx) {
       const key = getItemKey(item);
       const sd = stageInfo(item);
-      const conc = concreteEstimate(item);
       const picked = routeSel.indexOf(key) >= 0;
       const tel = item.builderTel || '';
       const dday = ddayInfo(item);
-      const fit = [item.area ? fmtNum(item.area) + '㎡' : '', conc ? '약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ');
+      const fit = [item.area ? fmtNum(item.area) + '㎡' : ''].filter(Boolean).join(' · ');
       return `
         <div class="m-card" style="--st:${sd.color}" onclick="openDetail(${idx})">
           <div class="m-card-head">
@@ -7227,7 +7225,6 @@
           </td>
           <td class="date-cell"><strong>${item.date}</strong>${item.permitDate ? `<span class="date-sub">(허가 ${shortDate(item.permitDate)})</span>` : ''}</td>
           <td class="date-cell"><strong>${plannedStartVal || '-'}</strong>${item.actualStart ? `<span class="date-sub">(실착공 ${shortDate(item.actualStart)})</span>` : (dday ? `<span class="date-sub">${dday.text}</span>` : '')}</td>
-          <td class="conc-cell">${concreteBadge(item)}</td>
           <td>
             <div class="row-actions">
               <button type="button" class="pick-btn ${picked ? 'on' : ''}" onclick="togglePick(event, '${escJs(key)}')">${picked ? '✓ 담김' : '+ 담기'}</button>
@@ -7361,10 +7358,9 @@
       const el = document.getElementById('map-sheet');
       if (!el) return;
       const sd = stageInfo(it);
-      const conc = concreteEstimate(it);
       const dday = ddayInfo(it);
       const tel = it.builderTel || '';
-      const fit = [it.area ? fmtNum(it.area) + '㎡' : '', conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : '', dday ? dday.text : '']
+      const fit = [it.area ? fmtNum(it.area) + '㎡' : '', dday ? dday.text : '']
         .filter(Boolean).join(' · ');
       el.innerHTML = `
         <div class="sheet-head">
@@ -7521,8 +7517,6 @@
       document.getElementById('modal-title').textContent = item.loc;
 
       const scaleText = [item.floors, item.strct].filter(Boolean).join(' · ');
-      const conc = concreteEstimate(item);
-      const concText = conc ? `약 ${fmtNum(conc.mid)}㎥ (추정)` : '';
       const plannedStartVal = item.plannedStart || (item.type === '착공' && !item.actualStart ? item.date : '');
       const rows = [
         ['구·군', item.sigungu],
@@ -7537,8 +7531,7 @@
         ['시공사', item.builder],
         ['시공사 연락처', ''],
         ['설계자', item.designer],
-        ['감리자', item.supervisor],
-        ['예상 레미콘', concText]
+        ['감리자', item.supervisor]
       ];
       if (item.updateNote) rows.push(['업데이트 내용', item.updateNote]);
       document.getElementById('modal-detail-grid').innerHTML = rows.map(([k, v]) => {
@@ -7551,13 +7544,6 @@
           }
           const telHtml = item.builderTel ? `<a href="tel:${String(item.builderTel).replace(/[^0-9+]/g, '')}" class="tel-link">☎ ${item.builderTel}</a>` : '';
           return `<div class="detail-label">${k}</div><div class="detail-val"><div class="contact-line">${telHtml}${item.builderAddr ? `<span class="addr-text">${item.builderAddr}</span>` : ''}${item.builderNote ? `<span class="contact-note">${item.builderNote}</span>` : ''}</div></div>`;
-        }
-        if (k === '예상 레미콘') {
-          if (!conc) {
-            return `<div class="detail-label">${k}</div><div class="detail-val empty">연면적 미공시</div>`;
-          }
-          const basis = `산출 기준: ${conc.basis} ${fmtNum(conc.lo)}~${fmtNum(conc.hi)}㎥ · 실제 설계와 다를 수 있음`;
-          return `<div class="detail-label">${k}</div><div class="detail-val"><strong>${concText}</strong><span class="contact-note" style="display:block; margin-top:2px;">${basis}</span></div>`;
         }
         return `<div class="detail-label">${k}</div><div class="detail-val ${v ? '' : 'empty'}">${v || '미공시 / 확인 안 됨'}</div>`;
       }).join('');
@@ -7984,7 +7970,6 @@
           }
           listEl.innerHTML = near.map((x, i) => {
             const it = x.it;
-            const conc = concreteEstimate(it);
             const shortLoc = it.loc.replace('부산광역시 ', '');
             const dname = encodeURIComponent(it.loc);
             const fallbackUrl = 'https://m.map.naver.com/route.naver?menu=route&ename=' + dname + '&ex=' + it.lng + '&ey=' + it.lat + '&pathType=0&showMap=true';
@@ -7996,7 +7981,7 @@
               <div class="route-no">${i + 1}</div>
               <div class="route-main">
                 <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}</div>
-                <div class="route-meta">${[it.sigungu, it.type + '(' + wk + ')', it.date, conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ')}</div>
+                <div class="route-meta">${[it.sigungu, it.type + '(' + wk + ')', it.date].filter(Boolean).join(' · ')}</div>
                 <div class="route-leg">내 위치에서 <b>${x.d.toFixed(1)}km</b> · ${it.builder && it.builder !== '미공시' ? it.builder : '시공사 미공시'}</div>
               </div>
               <div class="route-actions">
@@ -8022,7 +8007,6 @@
       if (sumEl) sumEl.textContent = route.length + '곳 · ' + modeText + ' · 직선거리 합계 약 ' + total.toFixed(1) + 'km';
       listEl.innerHTML = route.map((r, i) => {
         const it = r.item;
-        const conc = concreteEstimate(it);
         const shortLoc = it.loc.replace('부산광역시 ', '');
         let leg = '';
         if (i === 0) {
@@ -8038,7 +8022,7 @@
           <div class="route-no">${r.order}</div>
           <div class="route-main">
             <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}</div>
-            <div class="route-meta">${[it.sigungu, it.type, it.date, conc ? '레미콘 약 ' + fmtNum(conc.mid) + '㎥' : ''].filter(Boolean).join(' · ')}</div>
+            <div class="route-meta">${[it.sigungu, it.type, it.date].filter(Boolean).join(' · ')}</div>
             <div class="route-leg">${leg}</div>
           </div>
           <div class="route-actions">

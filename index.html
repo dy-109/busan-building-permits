@@ -7131,8 +7131,7 @@
       const logs = navLogMap()[loc] || [];
       if (!logs.length) return '';
       const last = logs[logs.length - 1].slice(0, 5);
-      return `<span class="badge" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe" title="${logs.join('
-')}">🧭 ${logs.length}회·${last}</span>`;
+      return `<span class="badge" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe" title="${logs.join(' / ')}">🧭 ${logs.length}회·${last}</span>`;
     }
 
     // 현장 사진 저장 (IndexedDB, 자동 압축)

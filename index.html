@@ -601,6 +601,7 @@
         <button type="button" class="qf-chip active" data-quick="all">전체 <span class="cnt" id="q-all">222</span></button>
         <button type="button" class="qf-chip" data-quick="new">🔥 신규 <span class="cnt" id="q-new">5</span></button>
         <button type="button" class="qf-chip" data-quick="stc">🏗️ 착공 <span class="cnt" id="q-stc">131</span></button>
+        <button type="button" class="qf-chip" data-quick="planned">📅 착공예정 <span class="cnt" id="q-planned">0</span></button>
         <button type="button" class="qf-chip" data-quick="large">🏢 큰현장<span class="only-desktop-inline">(1,000㎡↑)</span> <span class="cnt" id="q-large">60</span></button>
         <button type="button" class="qf-chip gear" id="filter-chip" onclick="openFilterModal()">⚙️ <span id="filter-chip-label">상세필터</span></button>
       </div>
@@ -659,6 +660,7 @@
             <th>구·군</th>
             <th>주소 (클릭 시 상세 정보)</th>
             <th>허가·착공일</th>
+            <th>착공예정일</th>
             <th>예상 레미콘</th>
             <th>동선·로드뷰</th>
           </tr>
@@ -6801,6 +6803,7 @@
       if (currentFilter === 'transition' && !item.isTransition) return false;
       if (currentFilter === 'pms' && item.type !== '허가') return false;
       if (currentFilter === 'stc' && item.type !== '착공') return false;
+      if (currentFilter === 'planned' && !(item.plannedStart || (item.type === '착공' && !item.actualStart))) return false;
       if (currentFilter === 'large' && !item.isLarge) return false;
       if (currentFilter === 'small' && item.isLarge) return false;
       return true;
@@ -6895,6 +6898,7 @@
         { k: 'all', label: '전체' },
         { k: 'pms', label: '📋 허가' },
         { k: 'stc', label: '🏗️ 착공' },
+        { k: 'planned', label: '📅 착공예정' },
         { k: 'updated', label: '📝 업데이트' },
         { k: 'transition', label: '🔄 착공전환' },
         { k: 'small', label: '소규모' }
@@ -6936,8 +6940,9 @@
       set('q-all', base.length);
       set('q-new', base.filter(x => x.isNew).length);
       set('q-stc', base.filter(x => x.type === '착공').length);
+      set('q-planned', base.filter(x => Boolean(x.plannedStart || (x.type === '착공' && !x.actualStart))).length);
       set('q-large', base.filter(x => x.isLarge).length);
-      const mapQuick = { all: 'all', new: 'new', stc: 'stc', large: 'large' };
+      const mapQuick = { all: 'all', new: 'new', stc: 'stc', planned: 'planned', large: 'large' };
       document.querySelectorAll('#quick-chips .qf-chip[data-quick]').forEach(b => {
         b.classList.toggle('active', currentFilter === mapQuick[b.dataset.quick]);
       });
@@ -7113,6 +7118,8 @@
       const picked = routeSel.indexOf(key) >= 0;
       const dname = encodeURIComponent(item.loc);
       const fallbackUrl = "https://m.map.naver.com/route.naver?menu=route&ename=" + dname + "&ex=" + item.lng + "&ey=" + item.lat + "&pathType=0&showMap=true";
+      const plannedStartVal = item.plannedStart || (item.type === '착공' && !item.actualStart ? item.date : '');
+      const dday = ddayInfo(item);
       return `
         <tr class="${item.isNew ? 'row-new' : ''} ${vCount ? 'row-visited' : ''}" onclick="openDetail(${idx})">
           <td class="col-badges">
@@ -7143,7 +7150,8 @@
               </div>
             </div>
           </td>
-          <td class="date-cell"><strong>${item.date}</strong>${item.type === '착공' ? `<span class="date-sub">(${item.actualStart ? '실착공' : '착공예정'}${item.permitDate ? ' · 허가 ' + shortDate(item.permitDate) : ''})</span>` : (item.plannedStart ? `<span class="date-sub">(착공예정 ${shortDate(item.plannedStart)})</span>` : '')}</td>
+          <td class="date-cell"><strong>${item.date}</strong>${item.permitDate ? `<span class="date-sub">(허가 ${shortDate(item.permitDate)})</span>` : ''}</td>
+          <td class="date-cell"><strong>${plannedStartVal || '-'}</strong>${item.actualStart ? `<span class="date-sub">(실착공 ${shortDate(item.actualStart)})</span>` : (dday ? `<span class="date-sub">${dday.text}</span>` : '')}</td>
           <td class="conc-cell">${concreteBadge(item)}</td>
           <td>
             <div class="row-actions">

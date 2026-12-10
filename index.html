@@ -7099,8 +7099,34 @@
       }
     }
 
+    const NAV_LOG_KEY = 'busan_permits_nav_log_v1';
+    function navLogMap() {
+      try { return JSON.parse(localStorage.getItem(NAV_LOG_KEY) || '{}'); } catch(e) { return {}; }
+    }
+    function recordNavHit(loc) {
+      if (!loc) return;
+      const m = navLogMap();
+      if (!Array.isArray(m[loc])) m[loc] = [];
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      m[loc].push(`${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`);
+      localStorage.setItem(NAV_LOG_KEY, JSON.stringify(m));
+      setTimeout(() => {
+        try { if (typeof applyFilters === 'function') applyFilters(); } catch(e) {}
+        try { if (typeof renderRouteView === 'function') renderRouteView(); } catch(e) {}
+      }, 150);
+    }
+    function navBadgeHtml(loc) {
+      const logs = navLogMap()[loc] || [];
+      if (!logs.length) return '';
+      const last = logs[logs.length - 1].slice(0, 5);
+      return `<span class="badge" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe" title="${logs.join('
+')}">🧭 ${logs.length}회·${last}</span>`;
+    }
+
     function openNaverRoute(e, loc, lat, lng) {
       e.preventDefault();
+      recordNavHit(loc);
       const dname = encodeURIComponent(loc);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       
@@ -7174,11 +7200,11 @@
           </div>
           <div class="m-card-l2">${l2Of(item)}</div>
           <div class="m-card-l3">
-            <span class="m-date">${dateLineOf(item)}${dday ? ` <span class="badge ${dday.cls}" title="${dday.title}">${dday.text}</span>` : ''}</span>
+            <span class="m-date">${dateLineOf(item)}${dday ? ` <span class="badge ${dday.cls}" title="${dday.title}">${dday.text}</span>` : ''}${navBadgeHtml(item.loc) ? ' ' + navBadgeHtml(item.loc) : ''}</span>
             ${stageChipHtml(item, key)}
             <span class="m-actions">
               <button type="button" class="icon-btn ${picked ? 'on' : ''}" onclick="togglePick(event,'${escJs(key)}')" title="동선 담기">${picked ? '✓' : '+'}</button>
-              <a class="icon-btn nav" href="${kakaoNavUrl(item)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="카카오맵 길안내">🧭</a>
+              <a class="icon-btn nav" href="${kakaoNavUrl(item)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); recordNavHit('${escJs(item.loc)}')" title="카카오맵 길안내">🧭</a>
               ${tel ? `<a class="icon-btn tel" href="tel:${telDigits(tel)}" onclick="event.stopPropagation()" title="시공사 전화">☎</a>` : ''}
             </span>
           </div>
@@ -7981,7 +8007,7 @@
             <div class="route-row" onclick="openDetailByKey('${escJs(key)}')" style="cursor:pointer;">
               <div class="route-no">${i + 1}</div>
               <div class="route-main">
-                <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}</div>
+                <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}${navBadgeHtml(it.loc) ? ' ' + navBadgeHtml(it.loc) : ''}</div>
                 <div class="route-meta">${[it.sigungu, it.type + '(' + wk + ')', it.date].filter(Boolean).join(' · ')}</div>
                 <div class="route-leg">내 위치에서 <b>${x.d.toFixed(1)}km</b> · ${it.builder && it.builder !== '미공시' ? it.builder : '시공사 미공시'}</div>
               </div>
@@ -8022,7 +8048,7 @@
         <div class="route-row">
           <div class="route-no">${r.order}</div>
           <div class="route-main">
-            <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}</div>
+            <div class="route-name">${shortLoc}${dday ? ` <span class="badge ${dday.cls}">${dday.text}</span>` : ''}${navBadgeHtml(it.loc) ? ' ' + navBadgeHtml(it.loc) : ''}</div>
             <div class="route-meta">${[it.sigungu, it.type, it.date].filter(Boolean).join(' · ')}</div>
             <div class="route-leg">${leg}</div>
           </div>

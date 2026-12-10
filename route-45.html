@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>문현동 이마트 출발 45개 현장 동선</title>
+<style>
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif; background:#f5f6f8; color:#191f28; padding-bottom:40px; }
+  header { position:sticky; top:0; z-index:10; background:#1b64da; color:#fff; padding:14px 16px; box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  header h1 { margin:0; font-size:17px; font-weight:700; }
+  header p { margin:4px 0 0; font-size:12px; opacity:.9; }
+  .sec { margin:14px 12px; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .sec h2 { margin:0; padding:12px 14px; font-size:14px; background:#f9fafb; border-bottom:1px solid #eef0f3; color:#333d4b; }
+  .item { display:flex; align-items:center; gap:10px; padding:11px 12px; border-bottom:1px solid #f2f4f6; }
+  .item:last-child { border-bottom:none; }
+  .item.done { opacity:.45; background:#f9fafb; }
+  .chk-wrap { display:flex; align-items:center; gap:6px; cursor:pointer; flex-shrink:0; }
+  .chk { width:18px; height:18px; accent-color:#1b64da; }
+  .step { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:#e8f3ff; color:#1b64da; font-size:12px; font-weight:700; }
+  .body { flex:1; min-width:0; }
+  .addr { font-size:14px; font-weight:700; color:#191f28; word-break:keep-all; }
+  .dist { font-size:11px; font-weight:500; color:#6b7684; margin-left:4px; }
+  .meta { font-size:12px; color:#4e5968; margin-top:3px; line-height:1.35; }
+  .badge { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:700; margin-right:3px; }
+  .badge-start { background:#ffe8e8; color:#d92d20; }
+  .badge-plan { background:#fff3d6; color:#b54708; }
+  .badge-permit { background:#eef2f6; color:#4e5968; }
+  .actions { display:flex; flex-direction:column; gap:4px; flex-shrink:0; }
+  .btn { display:inline-block; padding:5px 9px; border-radius:7px; font-size:11px; font-weight:700; text-decoration:none; text-align:center; }
+  .btn-kakao { background:#fee500; color:#191919; }
+  .btn-naver { background:#03c75a; color:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚗 이마트 문현점 출발 · 45개 현장 동선</h1>
+  <p>중복 없는 순회 경로 (직선 총 52.97km) · 체크 상태 자동 저장</p>
+</header>
+
+    <section class="sec">
+      <h2>1구간 · 부산진구 (1~11번)</h2>
+      
+        <div class="item" data-step="1">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(1, this.checked)">
+            <span class="step">1</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 문현동 산 57-5 <span class="dist">+0.69km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 자동차관련 1,579㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20%EC%82%B0%2057-5,35.1479148,129.074467" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20%EC%82%B0%2057-5" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="2">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(2, this.checked)">
+            <span class="step">2</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 전포동 산 50-1 <span class="dist">+0.99km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 관광휴게 2.8만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%A0%84%ED%8F%AC%EB%8F%99%20%EC%82%B0%2050-1,35.1553888349061,129.080446009176" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%A0%84%ED%8F%AC%EB%8F%99%20%EC%82%B0%2050-1" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="3">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(3, this.checked)">
+            <span class="step">3</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 전포동 산 35-3 <span class="dist">+0.38km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 관광휴게 1.9만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%A0%84%ED%8F%AC%EB%8F%99%20%EC%82%B0%2035-3,35.1555438646654,129.076269586551" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%A0%84%ED%8F%AC%EB%8F%99%20%EC%82%B0%2035-3" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="4">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(4, this.checked)">
+            <span class="step">4</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 부전동 263-11 <span class="dist">+1.64km</span></div>
+            <div class="meta"><span class="badge badge-start">착공(예정26-11)</span> 자동차관련 3,162㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B6%80%EC%A0%84%EB%8F%99%20263-11,35.1598367,129.0590605" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B6%80%EC%A0%84%EB%8F%99%20263-11" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="5">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(5, this.checked)">
+            <span class="step">5</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 부암동 314-1 <span class="dist">+1.43km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정26-12)</span> 공동주택 5.6만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B6%80%EC%95%94%EB%8F%99%20314-1,35.1683900507056,129.047330656123" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B6%80%EC%95%94%EB%8F%99%20314-1" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="6">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(6, this.checked)">
+            <span class="step">6</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 초읍동 275-20 <span class="dist">+1.12km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 종교시설 2,195㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%B4%88%EC%9D%8D%EB%8F%99%20275-20,35.178429581233,129.048473806901" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%B4%88%EC%9D%8D%EB%8F%99%20275-20" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="7">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(7, this.checked)">
+            <span class="step">7</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 당감동 613-8 <span class="dist">+2.15km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 자동차관련 697㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%8B%B9%EA%B0%90%EB%8F%99%20613-8,35.1647618,129.0317616" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%8B%B9%EA%B0%90%EB%8F%99%20613-8" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="8">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(8, this.checked)">
+            <span class="step">8</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 당감동 175-2 <span class="dist">+0.72km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정30-06)</span> 공동주택 26.2만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%8B%B9%EA%B0%90%EB%8F%99%20175-2,35.1618935219324,129.038834747606" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%8B%B9%EA%B0%90%EB%8F%99%20175-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="9">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(9, this.checked)">
+            <span class="step">9</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 부전동 426-3 <span class="dist">+1.43km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 문화집회 1,250㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B6%80%EC%A0%84%EB%8F%99%20426-3,35.157997,129.0538617" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B6%80%EC%A0%84%EB%8F%99%20426-3" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="10">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(10, this.checked)">
+            <span class="step">10</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 범천동 1196-20 <span class="dist">+0.82km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 노유자 1.3만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B2%94%EC%B2%9C%EB%8F%99%201196-20,35.1509670226625,129.051107370134" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B2%94%EC%B2%9C%EB%8F%99%201196-20" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="11">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(11, this.checked)">
+            <span class="step">11</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 범천동 1269-15 <span class="dist">+0.58km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정28-05)</span> 공동주택 28.0만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B2%94%EC%B2%9C%EB%8F%99%201269-15,35.1459603696195,129.052886995845" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%B2%94%EC%B2%9C%EB%8F%99%201269-15" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+    </section>
+    <section class="sec">
+      <h2>2구간 · 남구 (12~23번)</h2>
+      
+        <div class="item" data-step="12">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(12, this.checked)">
+            <span class="step">12</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 문현동 740-2 <span class="dist">+1.2km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정29-02)</span> 공동주택 40.9만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20740-2,35.1439706,129.0658634" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20740-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="13">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(13, this.checked)">
+            <span class="step">13</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 문현동 788-1 <span class="dist">+0.22km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정29-02)</span> 공동주택 19.0만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20788-1,35.142070291776,129.065065619436" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20788-1" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="14">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(14, this.checked)">
+            <span class="step">14</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 문현동 1019-21 <span class="dist">+1.19km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정26-12)</span> 공동주택 9.1만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%201019-21,35.1323003206122,129.070530126088" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%201019-21" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="15">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(15, this.checked)">
+            <span class="step">15</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 문현동 354-11 <span class="dist">+0.33km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 제1종근생 1,872㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20354-11,35.1351792676027,129.07135239952" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AC%B8%ED%98%84%EB%8F%99%20354-11" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="16">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(16, this.checked)">
+            <span class="step">16</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 대연동 1676-4 <span class="dist">+1.86km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 노유자 1,985㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%201676-4,35.144143781274,129.088579706846" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%201676-4" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="17">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(17, this.checked)">
+            <span class="step">17</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 대연동 966-21 <span class="dist">+1.84km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 단독주택 300㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%20966-21,35.1278131,129.0918101" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%20966-21" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="18">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(18, this.checked)">
+            <span class="step">18</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 대연동 1173-2 <span class="dist">+0.35km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정27-12)</span> 공동주택 7.1만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%201173-2,35.1282610590156,129.088044617602" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%201173-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="19">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(19, this.checked)">
+            <span class="step">19</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 우암동 51-16 <span class="dist">+0.9km</span></div>
+            <div class="meta"><span class="badge badge-start">착공(예정26-09)</span> 제1종근생 318㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EC%9A%B0%EC%95%94%EB%8F%99%2051-16,35.1226125,129.0808955" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%9A%B0%EC%95%94%EB%8F%99%2051-16" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="20">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(20, this.checked)">
+            <span class="step">20</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 용당동 447 <span class="dist">+1.6km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 자동차관련 5.1만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EC%9A%A9%EB%8B%B9%EB%8F%99%20447,35.119340573036,129.098028205677" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%9A%A9%EB%8B%B9%EB%8F%99%20447" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="21">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(21, this.checked)">
+            <span class="step">21</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 용호동 423-38 <span class="dist">+1.01km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 종교시설 2,128㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EC%9A%A9%ED%98%B8%EB%8F%99%20423-38,35.1182059,129.1090983" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%9A%A9%ED%98%B8%EB%8F%99%20423-38" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="22">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(22, this.checked)">
+            <span class="step">22</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 대연동 산 116-2 <span class="dist">+2.34km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 제2종근생 1,977㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%20%EC%82%B0%20116-2,35.1366649,129.0966976" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%20%EC%82%B0%20116-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="23">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(23, this.checked)">
+            <span class="step">23</span>
+          </label>
+          <div class="body">
+            <div class="addr">남구 대연동 185 <span class="dist">+0.91km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 제2종근생 479㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%20185,35.1438269,129.101478" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%97%B0%EB%8F%99%20185" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+    </section>
+    <section class="sec">
+      <h2>3구간 · 수영구 (24~35번)</h2>
+      
+        <div class="item" data-step="24">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(24, this.checked)">
+            <span class="step">24</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 남천동 74-55 <span class="dist">+0.54km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 공동주택 2.7만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%82%A8%EC%B2%9C%EB%8F%99%2074-55,35.1421830991628,129.10705297758" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%82%A8%EC%B2%9C%EB%8F%99%2074-55" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="25">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(25, this.checked)">
+            <span class="step">25</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 남천동 19-21 <span class="dist">+0.14km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 공동주택 3.9만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%82%A8%EC%B2%9C%EB%8F%99%2019-21,35.1415116899673,129.108329773976" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%82%A8%EC%B2%9C%EB%8F%99%2019-21" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="26">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(26, this.checked)">
+            <span class="step">26</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 남천동 148-5 <span class="dist">+0.78km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 문화집회 5,591㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%82%A8%EC%B2%9C%EB%8F%99%20148-5,35.1457213196562,129.115225981479" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%82%A8%EC%B2%9C%EB%8F%99%20148-5" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="27">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(27, this.checked)">
+            <span class="step">27</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 광안동 506-35 <span class="dist">+1.18km</span></div>
+            <div class="meta"><span class="badge badge-start">착공(예정26-08)</span> 자동차관련 1,470㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EA%B4%91%EC%95%88%EB%8F%99%20506-35,35.1562324,129.1131007" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EA%B4%91%EC%95%88%EB%8F%99%20506-35" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="28">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(28, this.checked)">
+            <span class="step">28</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 민락동 153-3 <span class="dist">+1.2km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 숙박시설 602㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%8F%99%20153-3,35.1571169,129.1262446" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%8F%99%20153-3" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="29">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(29, this.checked)">
+            <span class="step">29</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 민락동 110-16 <span class="dist">+0.68km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 제2종근생 1,670㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%8F%99%20110-16,35.1565427,129.1337235" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%8F%99%20110-16" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="30">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(30, this.checked)">
+            <span class="step">30</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 민락동 316-2 <span class="dist">+0.91km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정25-10)</span> 공동주택 12.4만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%8F%99%20316-2,35.1606886810008,129.125116524162" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%8F%99%20316-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="31">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(31, this.checked)">
+            <span class="step">31</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 수영동 161-2 <span class="dist">+1.4km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 창고시설 904㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20161-2,35.1711476,129.1165436" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20161-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="32">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(32, this.checked)">
+            <span class="step">32</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 수영동 191-2 <span class="dist">+0.09km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 제1종근생 997㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20191-2,35.1705061,129.1159975" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20191-2" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="33">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(33, this.checked)">
+            <span class="step">33</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 수영동 458-4 <span class="dist">+0.33km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 제2종근생 988㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20458-4,35.1709705,129.1123802" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20458-4" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="34">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(34, this.checked)">
+            <span class="step">34</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 수영동 471-3 <span class="dist">+0.37km</span></div>
+            <div class="meta"><span class="badge badge-start">착공(예정26-11)</span> 제2종근생 666㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20471-3,35.1742129,129.1113286" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%8F%99%20471-3" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="35">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(35, this.checked)">
+            <span class="step">35</span>
+          </label>
+          <div class="body">
+            <div class="addr">수영구 망미동 774-276 <span class="dist">+1.17km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 운동시설 6,758㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%88%98%EC%98%81%EA%B5%AC%20%EB%A7%9D%EB%AF%B8%EB%8F%99%20774-276,35.1708554833612,129.099133710523" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%A7%9D%EB%AF%B8%EB%8F%99%20774-276" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+    </section>
+    <section class="sec">
+      <h2>4구간 · 연제·양정·동래·반여·부곡 (36~45번)</h2>
+      
+        <div class="item" data-step="36">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(36, this.checked)">
+            <span class="step">36</span>
+          </label>
+          <div class="body">
+            <div class="addr">연제구 연산동 산 123-3 <span class="dist">+1.54km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 종교시설 1,995㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%20%EC%82%B0%20123-3,35.1834069596204,129.092040123191" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%20%EC%82%B0%20123-3" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="37">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(37, this.checked)">
+            <span class="step">37</span>
+          </label>
+          <div class="body">
+            <div class="addr">연제구 연산동 699-21 <span class="dist">+0.74km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 공동주택 5,908㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%20699-21,35.1808475528598,129.08446699503" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%20699-21" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="38">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(38, this.checked)">
+            <span class="step">38</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 양정동 138-12 <span class="dist">+0.98km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 공동주택 3.4만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%96%91%EC%A0%95%EB%8F%99%20138-12,35.1752189262962,129.076238716667" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%96%91%EC%A0%95%EB%8F%99%20138-12" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="39">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(39, this.checked)">
+            <span class="step">39</span>
+          </label>
+          <div class="body">
+            <div class="addr">부산진구 양정동 139-10 <span class="dist">+0.11km</span></div>
+            <div class="meta"><span class="badge badge-permit">용도변경허가</span> 제1종근생 163㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%96%91%EC%A0%95%EB%8F%99%20139-10,35.1754079,129.0750227" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%96%91%EC%A0%95%EB%8F%99%20139-10" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="40">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(40, this.checked)">
+            <span class="step">40</span>
+          </label>
+          <div class="body">
+            <div class="addr">연제구 연산동 1290-9 <span class="dist">+1.21km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 업무시설 1,446㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%201290-9,35.1861875683977,129.076835238" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%201290-9" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="41">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(41, this.checked)">
+            <span class="step">41</span>
+          </label>
+          <div class="body">
+            <div class="addr">연제구 거제동 1054 <span class="dist">+0.83km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정27-01)</span> 공동주택 18.8만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EA%B1%B0%EC%A0%9C%EB%8F%99%201054,35.1901174,129.0690787" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EA%B1%B0%EC%A0%9C%EB%8F%99%201054" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="42">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(42, this.checked)">
+            <span class="step">42</span>
+          </label>
+          <div class="body">
+            <div class="addr">동래구 칠산동 246 <span class="dist">+2.27km</span></div>
+            <div class="meta"><span class="badge badge-plan">사업승인(예정28-03)</span> 공동주택 3.7만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B9%A0%EC%82%B0%EB%8F%99%20246,35.203250904947,129.088206785736" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B9%A0%EC%82%B0%EB%8F%99%20246" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="43">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(43, this.checked)">
+            <span class="step">43</span>
+          </label>
+          <div class="body">
+            <div class="addr">연제구 연산동 364-1 <span class="dist">+1.77km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 공동주택 4.0만㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%20364-1,35.1894613,129.0980382" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%97%B0%EC%82%B0%EB%8F%99%20364-1" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="44">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(44, this.checked)">
+            <span class="step">44</span>
+          </label>
+          <div class="body">
+            <div class="addr">해운대구 반여동 1594-73 <span class="dist">+3.54km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 자동차관련 3,380㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%8F%99%201594-73,35.1988076159685,129.135250833175" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%8F%99%201594-73" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+        <div class="item" data-step="45">
+          <label class="chk-wrap">
+            <input type="checkbox" class="chk" onchange="toggleDone(45, this.checked)">
+            <span class="step">45</span>
+          </label>
+          <div class="body">
+            <div class="addr">금정구 부곡동 240-20 <span class="dist">+5.48km</span></div>
+            <div class="meta"><span class="badge badge-permit">허가</span> 단독주택 314㎡</div>
+          </div>
+          <div class="actions">
+            <a href="https://map.kakao.com/link/to/%EA%B8%88%EC%A0%95%EA%B5%AC%20%EB%B6%80%EA%B3%A1%EB%8F%99%20240-20,35.233868,129.0928778" target="_blank" class="btn btn-kakao">카카오</a>
+            <a href="https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EB%B6%80%EA%B3%A1%EB%8F%99%20240-20" target="_blank" class="btn btn-naver">네이버</a>
+          </div>
+        </div>
+    </section>
+<script>
+const KEY = 'route45_done_v1';
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    document.querySelectorAll('.item').forEach(el => {
+      const st = el.dataset.step;
+      if (s[st]) { el.classList.add('done'); el.querySelector('.chk').checked = true; }
+    });
+  } catch(e) {}
+}
+function toggleDone(step, checked) {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  s[step] = checked;
+  localStorage.setItem(KEY, JSON.stringify(s));
+  const el = document.querySelector(`.item[data-step="${step}"]`);
+  if (el) el.classList.toggle('done', checked);
+}
+load();
+</script>
+</body>
+</html>

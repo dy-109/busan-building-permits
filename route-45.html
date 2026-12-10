@@ -29,12 +29,14 @@
   .btn { display:inline-block; padding:5px 9px; border-radius:7px; font-size:11px; font-weight:700; text-decoration:none; text-align:center; }
   .btn-kakao { background:#fee500; color:#191919; }
   .btn-naver { background:#03c75a; color:#fff; }
+  .nav-log { display:inline-block; margin-top:4px; padding:2px 6px; border-radius:5px; background:#eff6ff; color:#1d4ed8; font-size:11px; font-weight:700; }
+  .header-stat { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:rgba(255,255,255,.22); font-size:11px; font-weight:700; }
 </style>
 </head>
 <body>
 <header>
-  <h1>🚗 이마트 문현점 출발 · 45개 현장 동선</h1>
-  <p>중복 없는 순회 경로 (직선 총 52.97km) · 체크 상태 자동 저장</p>
+  <h1>🚗 이마트 문현점 출발 · 45개 현장 동선 <span class="header-stat" id="nav-total">누적 길찾기 0곳</span></h1>
+  <p>중복 없는 순회 경로 (직선 총 52.97km) · 체크/길찾기 자동 누적 저장</p>
 </header>
 
     <section class="sec">
@@ -685,6 +687,52 @@
     </section>
 <script>
 const KEY = 'route45_done_v1';
+const NAV_KEY = 'route45_nav_v1';
+function loadNav() {
+  try { return JSON.parse(localStorage.getItem(NAV_KEY) || '{}'); } catch(e) { return {}; }
+}
+function fmtNow() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function renderNav() {
+  const nav = loadNav();
+  let places = 0;
+  document.querySelectorAll('.item').forEach(el => {
+    const st = el.dataset.step;
+    const logs = nav[st] || [];
+    let badge = el.querySelector('.nav-log');
+    if (logs.length) {
+      places++;
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.className = 'nav-log';
+        el.querySelector('.body').appendChild(badge);
+      }
+      const last = logs[logs.length - 1];
+      badge.textContent = `🧭 길찾기 ${logs.length}회 · 최근 ${last}`;
+      badge.title = logs.join('\n');
+    } else if (badge) {
+      badge.remove();
+    }
+  });
+  const totalEl = document.getElementById('nav-total');
+  if (totalEl) totalEl.textContent = `누적 길찾기 ${places}곳`;
+}
+function recordNav(step) {
+  const nav = loadNav();
+  if (!Array.isArray(nav[step])) nav[step] = [];
+  nav[step].push(fmtNow());
+  localStorage.setItem(NAV_KEY, JSON.stringify(nav));
+  renderNav();
+}
+document.querySelectorAll('.item .actions a').forEach(a => {
+  a.addEventListener('click', () => {
+    const item = a.closest('.item');
+    if (item && item.dataset.step) recordNav(item.dataset.step);
+  });
+});
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -693,6 +741,7 @@ function load() {
       if (s[st]) { el.classList.add('done'); el.querySelector('.chk').checked = true; }
     });
   } catch(e) {}
+  renderNav();
 }
 function toggleDone(step, checked) {
   let s = {};

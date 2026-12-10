@@ -6797,13 +6797,21 @@
     }
 
     /* ===== 필터 매칭 ===== */
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function isFuturePlanned(item) {
+      const ps = item.plannedStart || (item.type === '착공' && !item.actualStart ? item.date : '');
+      return Boolean(ps && ps >= todayStr() && !item.actualStart);
+    }
     function inQuickFilter(item) {
       if (currentFilter === 'new' && !item.isNew) return false;
       if (currentFilter === 'updated' && !item.isUpdated) return false;
       if (currentFilter === 'transition' && !item.isTransition) return false;
       if (currentFilter === 'pms' && item.type !== '허가') return false;
       if (currentFilter === 'stc' && item.type !== '착공') return false;
-      if (currentFilter === 'planned' && !(item.plannedStart || (item.type === '착공' && !item.actualStart))) return false;
+      if (currentFilter === 'planned' && !isFuturePlanned(item)) return false;
       if (currentFilter === 'large' && !item.isLarge) return false;
       if (currentFilter === 'small' && item.isLarge) return false;
       return true;
@@ -6940,7 +6948,7 @@
       set('q-all', base.length);
       set('q-new', base.filter(x => x.isNew).length);
       set('q-stc', base.filter(x => x.type === '착공').length);
-      set('q-planned', base.filter(x => Boolean(x.plannedStart || (x.type === '착공' && !x.actualStart))).length);
+      set('q-planned', base.filter(x => isFuturePlanned(x)).length);
       set('q-large', base.filter(x => x.isLarge).length);
       const mapQuick = { all: 'all', new: 'new', stc: 'stc', planned: 'planned', large: 'large' };
       document.querySelectorAll('#quick-chips .qf-chip[data-quick]').forEach(b => {

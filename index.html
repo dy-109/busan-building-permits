@@ -202,8 +202,11 @@
       h1 { font-size: 17px; }
       .header-sub { display: none; }
       .last-updated { font-size: 11px; padding: 3px 8px; }
-      .new-banner { padding: 9px 12px; margin-bottom: 10px; font-size: 12.5px; flex-direction: column; align-items: flex-start; gap: 4px; }
-      .kpi-toggle-btn { display: flex; }
+      .new-banner { display: none !important; }
+      .kpi-toggle-btn { display: none !important; }
+      .qf-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+      .qf-chips::-webkit-scrollbar { display: none; }
+      .qf-chip { flex-shrink: 0; }
       .kpi-grid { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
       .kpi-grid.open { display: grid; }
       .kpi-card { padding: 10px 12px; }
@@ -7129,11 +7132,10 @@
     function cardBadgeHtml(item) {
       const arr = [];
       if (item.isNew) arr.push('<span class="badge badge-new">신규</span>');
-      if (item.isTransition) arr.push('<span class="badge badge-transition">🔄 전환</span>');
-      else if (item.isUpdated) arr.push('<span class="badge badge-updated">📝 업데이트</span>');
+      else if (item.isUpdated) arr.push('<span class="badge badge-updated">업데이트</span>');
+      else if (item.isTransition) arr.push('<span class="badge badge-transition">전환</span>');
       arr.push(`<span class="badge ${item.type === '허가' ? 'badge-pms' : 'badge-stc'}">${item.type}</span>`);
-      if (item.isLarge) arr.push('<span class="badge badge-large">대형</span>');
-      return arr.slice(0, 3).join('');
+      return arr.slice(0, 2).join('');
     }
     function stageChipHtml(item, key) {
       const sd = stageInfo(item);
@@ -7142,16 +7144,15 @@
     function l2Of(item) {
       const wk = getWorkKind(item);
       const purps = item.purps ? item.purps + '(' + wk + ')' : '용도 미공시(' + wk + ')';
-      return [item.builder || '시공사 미공시', purps, [item.floors, item.strct].filter(Boolean).join(' · ')]
-        .filter(Boolean).join(' · ');
+      const b = item.builder ? `<strong style="color:#0f172a;font-weight:700">${item.builder}</strong>` : '<span style="color:#94a3b8">시공사 미공시</span>';
+      return `${b} · ${purps}`;
     }
     function mdOf(d) { const s = String(d || ''); return s.length >= 10 ? (s.slice(5, 7) + '.' + s.slice(8, 10)) : s; }
     function dateLineOf(item) {
       if (item.type === '착공') {
-        const startLabel = item.actualStart ? `실착공 ${mdOf(item.actualStart)}` : `착공예정 ${mdOf(item.plannedStart || item.date)}`;
-        return item.permitDate ? `허가 ${mdOf(item.permitDate)} → ${startLabel}` : startLabel;
+        return item.actualStart ? `실착공 ${mdOf(item.actualStart)}` : `착공예정 ${mdOf(item.plannedStart || item.date)}`;
       }
-      return item.plannedStart ? `허가 ${mdOf(item.date)} · 착공예정 ${mdOf(item.plannedStart)}` : `허가 ${mdOf(item.date)}`;
+      return item.plannedStart ? `허가 ${mdOf(item.date)} · 예정 ${mdOf(item.plannedStart)}` : `허가 ${mdOf(item.date)}`;
     }
 
     function mobileCardHtml(item, idx) {

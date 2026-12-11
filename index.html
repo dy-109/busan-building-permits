@@ -8259,7 +8259,8 @@
       const hintEl = document.getElementById('c-upd-hint');
       if (hintEl) {
         const rg = (CONTRACTOR_META || {}).registry || {};
-        hintEl.textContent = rg.date ? `최근 ${String(rg.date).slice(5)} 갱신 · 정비사업 ${rg.projects || 0}건 반영` : '최근 갱신된 건설사만 모아 보기';
+        const asOf = (CONTRACTOR_META || {}).asOf || rg.date;
+        hintEl.textContent = asOf ? `최근 ${String(asOf).slice(5)} 갱신 · 정비사업 원장 ${rg.date ? String(rg.date).slice(5) : '-'} 반영` : '최근 갱신된 건설사만 모아 보기';
       }
       const cnt = {
         busan: CONTRACTORS.filter(c => c.region === '부산').length,

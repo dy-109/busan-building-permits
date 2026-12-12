@@ -7400,7 +7400,8 @@
     }
     function l2Of(item) {
       const wk = getWorkKind(item);
-      const purps = item.purps ? item.purps + '(' + wk + ')' : '용도 미공시(' + wk + ')';
+      const rawPurps = (item.purps || '').replace(/\s*\((신축|증축)\)\s*$/g, '').trim();
+      const purps = rawPurps ? rawPurps + '(' + wk + ')' : '용도 미공시(' + wk + ')';
       const b = item.builder ? `<strong style="color:#0f172a;font-weight:700">${item.builder}</strong>` : '<span style="color:#94a3b8">시공사 미공시</span>';
       return `${b} · ${purps}`;
     }
@@ -7783,7 +7784,7 @@
         ...(item.actualStart ? [['실착공일', item.actualStart]] : []),
         ['허가일련번호', item.pmsno],
         ['건물명/내용', item.bldNm && item.bldNm !== '-' ? item.bldNm : ''],
-        ['주용도', item.purps ? item.purps + ' (' + getWorkKind(item) + ')' : '용도 미공시 (' + getWorkKind(item) + ')'],
+        ['주용도', (item.purps ? item.purps.replace(/\s*\((신축|증축)\)\s*$/g, '').trim() : '용도 미공시') + ' (' + getWorkKind(item) + ')'],
         ['연면적', item.area ? item.area.toLocaleString() + ' ㎡' : ''],
         ['규모(층수/구조)', scaleText],
         ['시공사', item.builder],
